@@ -3242,18 +3242,19 @@ const apps={
      viewEl.querySelector('#gf-cse').onclick=e=>{e.preventDefault();engineSel.value='google';engineSel.onchange();pushEntry({type:'search',query,engine:'google'},'google');};
     };
 
+    const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const renderSearch=async(tab,query)=>{
      inp.value=query;
      tab.title=query;
      renderTabs();
-     viewEl.innerHTML=`<div style="padding:24px;text-align:center;color:var(--cyan)">Searching live web index for "<b>${query}</b>"…</div>`;
+     viewEl.innerHTML=`<div style="padding:24px;text-align:center;color:var(--cyan)">Searching live web index for "<b>${esc(query)}</b>"…</div>`;
      try{
       const url=`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&format=json&origin=*&srlimit=12`;
       const res=await fetch(url);
       const data=await res.json();
       const results=data?.query?.search||[];
       if(!results.length){
-       viewEl.innerHTML=`<div style="padding:24px;text-align:center">No results found for "<b>${query}</b>". Try another query.</div>`;
+       viewEl.innerHTML=`<div style="padding:24px;text-align:center">No results found for "<b>${esc(query)}</b>". Try another query.</div>`;
        return;
       }
       viewEl.innerHTML=`
@@ -3263,7 +3264,7 @@ const apps={
        </div>
        ${results.map(r=>`
         <div class="sr-card" data-article="${encodeURIComponent(r.title)}">
-         <h4>${r.title}</h4>
+         <h4>${esc(r.title)}</h4>
          <small>nuxs://web/wiki/${r.title.replace(/\s+/g,'_')}</small>
          <p>${r.snippet.replace(/<[^>]+>/g,'')}…</p>
         </div>`).join('')}`;
@@ -3304,6 +3305,8 @@ const apps={
       entry={type:'home',query:''};
      }else if(/^https?:\/\//i.test(s) || (!s.includes(' ') && /^[a-z0-9-]+(\.[a-z0-9-]+)+([/?#].*)?$/i.test(s))){
       const full=/^https?:\/\//i.test(s)?s:'https://'+s;
+      /* YouTube blocks iframes of normal pages -> hand the link to the YouTube app (embed player) */
+      try{const yu=new URL(full);if(/(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$/i.test(yu.hostname)){apps.youtube(full);return;}}catch{}
       let g=null;try{const u=new URL(full);if(/(^|\.)google\.[a-z.]+$/i.test(u.hostname))g=u.searchParams.get('q')||'';}catch{}
       entry=g!==null?{type:'search',query:g,engine:'google'}:{type:'url',url:full};
      }else{
