@@ -881,6 +881,7 @@ button,.btn,.nav,select,[data-app],.tog{touch-action:manipulation}
   <button class="nav" data-app="code"><i>💻</i>Code Editor</button>
   <button class="nav" data-app="music"><i>🎵</i>Music</button>
   <button class="nav" data-app="youtube"><i>▶️</i>YouTube</button>
+  <button class="nav" data-app="webgames"><i>🕹️</i>Web Games</button>
   <button class="nav" data-app="present"><i>🎬</i>Presentation</button>
   <button class="nav" data-app="settings"><i>⚙️</i>Settings & AI Key</button>
   <button class="nav" id="nav-power"><i>⏻</i>Power Control</button>
@@ -940,6 +941,7 @@ button,.btn,.nav,select,[data-app],.tog{touch-action:manipulation}
    <button data-app="code"><i>💻</i>Code</button>
    <button data-app="music"><i>🎵</i>Music</button>
    <button data-app="youtube"><i>▶️</i>YouTube</button>
+   <button data-app="webgames"><i>🕹️</i>Web Games</button>
    <button data-app="present"><i>🎬</i>Presentation</button>
    <button data-app="terminal"><i>⌨️</i>Terminal</button>
   </div>
@@ -2158,7 +2160,7 @@ async function generateRealAIResponse(prompt){
  const openMatch=command.match(/^(?:open|launch|run|افتح)\s+(.+)$/i);
  if(openMatch){
   const raw=openMatch[1].trim().toLowerCase();
-  const aliases={games:'games',code:'code',editor:'code','المحرر':'code','محرر الاكواد':'code','محرر الأكواد':'code',music:'music',youtube:'youtube',yt:'youtube','يوتيوب':'youtube','اليوتيوب':'youtube',present:'present',presentation:'present','وضع العرض':'present','عرض تقديمي':'present',player:'music','الموسيقى':'music','موسيقى':'music','المشغل':'music',pomodoro:'pomodoro','بومودورو':'pomodoro',draw:'draw',paint:'draw','الرسم':'draw','رسم':'draw',game:'games',arcade:'games','nuxs arcade':'games',snake:'games','لعبه':'games','لعبة':'games','العاب':'games','الالعاب':'games','الألعاب':'games','الاركيد':'games','الأركيد':'games',home:'ai',jarvis:'ai',assistant:'ai','المساعد':'ai','جارفيس':'ai','الذكاء الاصطناعي':'ai',automation:'automation','الأتمتة':'automation','automation studio':'automation',browser:'browser','المتصفح':'browser',files:'files','الملفات':'files',calculator:'calc',calc:'calc','الحاسبه':'calc','اله حاسبه':'calc',tasks:'tasks','المهام':'tasks',security:'security','الامان':'security',network:'network','الشبكه':'network',settings:'settings','الاعدادات':'settings',agents:'agents','الوكلاء':'agents',terminal:'terminal','الطرفيه':'terminal',store:'store','المتجر':'store',media:'media','الوسائط':'media'};
+  const aliases={games:'games',code:'code',editor:'code','المحرر':'code','محرر الاكواد':'code','محرر الأكواد':'code',music:'music',youtube:'youtube',yt:'youtube',webgames:'webgames','ألعاب الويب':'webgames','gta':'webgames','يوتيوب':'youtube','اليوتيوب':'youtube',present:'present',presentation:'present','وضع العرض':'present','عرض تقديمي':'present',player:'music','الموسيقى':'music','موسيقى':'music','المشغل':'music',pomodoro:'pomodoro','بومودورو':'pomodoro',draw:'draw',paint:'draw','الرسم':'draw','رسم':'draw',game:'games',arcade:'games','nuxs arcade':'games',snake:'games','لعبه':'games','لعبة':'games','العاب':'games','الالعاب':'games','الألعاب':'games','الاركيد':'games','الأركيد':'games',home:'ai',jarvis:'ai',assistant:'ai','المساعد':'ai','جارفيس':'ai','الذكاء الاصطناعي':'ai',automation:'automation','الأتمتة':'automation','automation studio':'automation',browser:'browser','المتصفح':'browser',files:'files','الملفات':'files',calculator:'calc',calc:'calc','الحاسبه':'calc','اله حاسبه':'calc',tasks:'tasks','المهام':'tasks',security:'security','الامان':'security',network:'network','الشبكه':'network',settings:'settings','الاعدادات':'settings',agents:'agents','الوكلاء':'agents',terminal:'terminal','الطرفيه':'terminal',store:'store','المتجر':'store',media:'media','الوسائط':'media'};
   const appId=aliases[raw];
   if(appId&&typeof apps!=='undefined'&&apps[appId]){apps[appId]();logAudit('JARVIS opened app: '+appId);return 'JARVIS: تم فتح '+raw+' داخل NUXS.';}
   return 'JARVIS: لم أتعرف على التطبيق. جرّب: افتح المتصفح، افتح الملفات، افتح المهام، افتح الإعدادات.';
@@ -3674,6 +3676,38 @@ const apps={
   },{width:'760px'});
  },
 
+ webgames(){
+  const KEY='nuxs_webgames';let list=[];
+  try{list=JSON.parse(localStorage.getItem(KEY)||'[]');}catch{}
+  const base=[{t:'GTA San Andreas',u:'https://easy-games.io/gta-san-andreas.embed',page:'https://easy-games.io/gta-san-andreas'}];
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(list.slice(0,20)));}catch{}};
+  win(nuxsT('Web Games','ألعاب الويب'),`<div class="wg" data-nolang style="display:flex;flex-direction:column;gap:10px;height:100%">
+    <div class="row" style="gap:6px;flex-wrap:wrap"><span class="wg-btns" style="display:contents"></span></div>
+    <div class="row" style="gap:6px"><input class="wg-url" type="text" spellcheck="false" placeholder="${nuxsT('Paste a game page / embed URL (https://…)','الصق رابط لعبة أو embed (https://…)')}" style="flex:1;min-width:0"><button class="btn wg-go">▶</button></div>
+    <div class="wg-stage" style="position:relative;flex:1;min-height:360px;border-radius:12px;overflow:hidden;background:#000;border:1px solid rgba(41,227,255,.3)"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9fb9cc;font-size:13px;text-align:center;padding:16px">${nuxsT('Pick a game above','اختار لعبة من فوق')}</div></div>
+    <div class="wg-msg subnote"></div></div>`,w=>{
+   const $=x=>w.querySelector(x),stage=$('.wg-stage'),msg=$('.wg-msg');
+   const safe=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:null;}catch{return null;}};
+   function play(u,page){
+    const url=safe(u);if(!url){msg.textContent=nuxsT('Only https links are allowed.','الروابط https بس هي المسموحة.');return;}
+    stage.replaceChildren();
+    const f=document.createElement('iframe');f.src=url;f.title='Web game';f.allow='autoplay; fullscreen; gamepad; pointer-lock; clipboard-write';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+    f.setAttribute('sandbox','allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox');
+    f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';stage.append(f);
+    msg.replaceChildren();
+    const a=document.createElement('a');a.href=safe(page||u)||url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=nuxsT('Not loading? Open in a new tab ↗','مش بيفتح؟ افتحها في تبويب جديد ↗');a.style.color='var(--g)';msg.append(a);
+   }
+   function btns(){
+    const box=$('.wg-btns');box.replaceChildren();
+    base.concat(list).forEach(g=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='🎮 '+g.t;b.onclick=()=>play(g.u,g.page);box.append(b);});
+   }
+   $('.wg-go').onclick=()=>{const u=safe($('.wg-url').value.trim());if(!u){msg.textContent=nuxsT('Enter a valid https link.','ادخل رابط https صحيح.');return;}
+    const h=new URL(u).hostname;if(!list.some(g=>g.u===u)){list.unshift({t:h,u});save();btns();}play(u);};
+   $('.wg-url').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('.wg-go').click();}};
+   btns();
+  },{width:'900px',height:'640px'});
+ },
+
  pomodoro(){
   const KEY='nuxs_pomo';let cfg={work:25,brk:5,done:0,day:new Date().toDateString()};
   try{Object.assign(cfg,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch{}
@@ -4639,7 +4673,7 @@ grant select, insert, update, delete on public.nuxs_workspace to authenticated;<
   });return w;
  },
  apps(){
-  const list=[['games','🎮','NUXS Arcade','الأركيد'],['pomodoro','⏱️','Pomodoro','بومودورو'],['draw','🎨','Draw','الرسم'],['code','💻','Code Editor','محرر الأكواد'],['music','🎵','Music','الموسيقى'],['youtube','▶️','YouTube','يوتيوب'],['present','🎬','Presentation Mode','وضع العرض'],['browser','🌐','Browser','المتصفح'],['ai','🧠','JARVIS AI','المساعد'],['agents','🤖','Agents','الوكلاء'],['tasks','☑️','Tasks','المهام'],['calendar','📅','Calendar','التقويم'],['calc','🧮','Calculator','الحاسبة'],['terminal','⌨️','Terminal','الطرفية'],['files','📁','Files','الملفات'],['store','📝','Notes','الملاحظات'],['knowledge','📚','Knowledge','المعرفة'],['automation','⚙️','Automation','الأتمتة'],['fileintel','📄','File Intel','ذكاء الملفات'],['media','🎙️','Mic Meter','مقياس الصوت'],['tools','📸','Capture','التقاط'],['perf','⚡','Performance','الأداء'],['network','📡','Network','الشبكة'],['security','🛡️','Security','الأمان'],['control','🎛️','Control Center','مركز التحكم'],['notifications','🔔','Notifications','الإشعارات'],['widgets','▦','Widgets','الودجتس'],['settings','🔧','Settings','الإعدادات'],['cloud','☁️','Storage','التخزين'],['trash','🗑️','Trash','المحذوفات']];
+  const list=[['games','🎮','NUXS Arcade','الأركيد'],['pomodoro','⏱️','Pomodoro','بومودورو'],['draw','🎨','Draw','الرسم'],['code','💻','Code Editor','محرر الأكواد'],['music','🎵','Music','الموسيقى'],['youtube','▶️','YouTube','يوتيوب'],['webgames','🕹️','Web Games','ألعاب الويب'],['present','🎬','Presentation Mode','وضع العرض'],['browser','🌐','Browser','المتصفح'],['ai','🧠','JARVIS AI','المساعد'],['agents','🤖','Agents','الوكلاء'],['tasks','☑️','Tasks','المهام'],['calendar','📅','Calendar','التقويم'],['calc','🧮','Calculator','الحاسبة'],['terminal','⌨️','Terminal','الطرفية'],['files','📁','Files','الملفات'],['store','📝','Notes','الملاحظات'],['knowledge','📚','Knowledge','المعرفة'],['automation','⚙️','Automation','الأتمتة'],['fileintel','📄','File Intel','ذكاء الملفات'],['media','🎙️','Mic Meter','مقياس الصوت'],['tools','📸','Capture','التقاط'],['perf','⚡','Performance','الأداء'],['network','📡','Network','الشبكة'],['security','🛡️','Security','الأمان'],['control','🎛️','Control Center','مركز التحكم'],['notifications','🔔','Notifications','الإشعارات'],['widgets','▦','Widgets','الودجتس'],['settings','🔧','Settings','الإعدادات'],['cloud','☁️','Storage','التخزين'],['trash','🗑️','Trash','المحذوفات']];
   const ar=nuxsIsAr();
   return win(ar?'كل التطبيقات':'All Apps',`<div class="apps-grid" data-nolang>${list.map(([id,ic,en,a])=>`<button type="button" class="app-tile" data-app="${id}"><i>${ic}</i><span>${ar?a:en}</span></button>`).join('')}</div>`);
  },
