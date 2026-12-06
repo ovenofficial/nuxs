@@ -954,7 +954,9 @@ html body .logo ellipse{stroke:var(--g)}
 html body #c-cpu{stroke:var(--g)!important;filter:drop-shadow(0 0 6px var(--g))!important}
 html body #c-ram{stroke:var(--cyan)!important;filter:drop-shadow(0 0 6px var(--cyan))!important}
 html body .tog.on{background:color-mix(in srgb,var(--g) 55%,#0b1020);border-color:var(--g)}
-html body .subnote{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px}
+html body .panel>.subnote{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px}
+html body .win .subnote{white-space:normal;overflow:visible;font-size:11.5px;line-height:1.5}
+@media(max-width:960px){html body .win:not(.max){max-height:calc(100dvh - 150px)}}
 html body .qa button{min-width:0}
 html body :is(#left .nav-list,.qa){-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent)}
 @media(min-width:961px){
@@ -1003,10 +1005,281 @@ html body .brand small{font-size:9.5px;white-space:nowrap}
 
 /* ===== NUXS 7.4 — transparent header ===== */
 html body #os>header{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0}
+
+/* ===== NUXS 7.5 — inner windows polish ===== */
+html body .win{background:var(--nx-surf),rgba(8,12,24,.94)!important}
+html body .win :is(input,select,textarea){color-scheme:dark}
+html body .win :is(input[type=range],input[type=checkbox],input[type=radio]){accent-color:var(--g)}
+html body .win :is(canvas,iframe){border-radius:12px;border:1px solid var(--nx-hair);box-shadow:0 12px 30px -14px rgba(0,0,0,.7)}
+html body .win .field,html body .win :is(input,textarea,select):not([type=range],[type=checkbox],[type=radio],[type=color]){background:rgba(255,255,255,.045)!important;border:1px solid var(--nx-hair)!important;border-radius:10px!important}
+html body .win :is(input,textarea,select):focus{border-color:var(--g)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 22%,transparent)!important;outline:0}
+html body .win :is(.row,.task-row,.nuxs-notice){border-bottom-color:var(--nx-hair)}
+html body .win :is(h2,h3,h4){letter-spacing:.2px}
+html body .settings-group h3,html body .win .md-h{color:color-mix(in srgb,var(--g) 55%,#fff)}
+html body .win .wc>:first-child{margin-top:0}
+html body .app-tile:first-child{border-color:color-mix(in srgb,var(--g) 45%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--g) 14%,transparent),rgba(255,255,255,.03))}
+html body .win .btn:active{transform:scale(.97)}
+
+/* ===== NUXS 7.6 — SVG icon system ===== */
+.nxi{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+html body .nx-svg{filter:none!important;color:var(--tx-muted);transition:color .2s,background .2s}
+html body .nav:hover .nx-svg,html body .qa button:hover .nx-svg,html body .dock button.nx-svg:hover{color:#fff}
+html body .nav:hover i.nx-svg,html body .qa button:hover i.nx-svg{color:color-mix(in srgb,var(--g) 40%,#fff)}
+html body .dock button.nx-svg{color:rgba(238,241,251,.82)}
+html body .dock .home.nx-svg{color:#fff}
+html body .qa i.nx-svg{font-size:18px;display:grid;place-items:center}
+html body .nav i.nx-svg{display:grid;place-items:center}
+
+/* ===== NUXS 7.7 — bidi + mobile header fixes ===== */
+html body :is(#link-val,#n-lnk){direction:ltr;unicode-bidi:isolate}
+html body #link-val{text-align:end}
+@media(max-width:960px){
+ html body header .right{flex-wrap:wrap;row-gap:8px;justify-content:center}
+ html body .control-center-btn,html body #language-toggle,html body #pwr{flex:none}
+}
+
+/* ===== NUXS 7.8 — dock icon centering + hover ===== */
+html body .dock button{display:grid!important;place-items:center;padding:0!important;line-height:0;transition:transform .25s var(--nx-ease),background .25s,border-color .25s,box-shadow .25s,color .25s}
+html body .dock button .nxi{width:21px;height:21px;margin:0;transition:transform .25s var(--nx-ease)}
+html body .dock .home .nxi{width:24px;height:24px}
+@media(hover:hover){
+ html body .dock button:hover{background:color-mix(in srgb,var(--g) 16%,rgba(255,255,255,.05))!important;border-color:color-mix(in srgb,var(--g) 50%,transparent)!important;box-shadow:0 12px 24px -10px color-mix(in srgb,var(--g) 65%,transparent)!important;transform:translateY(-5px) scale(1.07);color:#fff}
+ html body .dock .home:hover{background:linear-gradient(145deg,color-mix(in srgb,var(--g) 80%,#0b1020),color-mix(in srgb,var(--g) 38%,#080c18))!important;border-color:color-mix(in srgb,var(--g) 80%,#fff)!important;box-shadow:0 14px 30px -10px color-mix(in srgb,var(--g) 80%,transparent)!important}
+ html body .dock button:hover .nxi{transform:scale(1.06)}
+}
+html body .dock button:active{transform:translateY(-2px) scale(.97)}
+
+/* ===== NUXS 7.9 — living theme background ===== */
+#nx-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#nx-bg i{position:absolute;display:block}
+#nx-bg .b1,#nx-bg .b2,#nx-bg .b3{border-radius:50%;filter:blur(46px);will-change:transform}
+#nx-bg .b1{width:62vw;height:62vw;left:-18vw;top:-24vw;background:radial-gradient(circle,color-mix(in srgb,var(--g) 36%,transparent),transparent 66%)}
+#nx-bg .b2{width:56vw;height:56vw;right:-16vw;bottom:-22vw;background:radial-gradient(circle,color-mix(in srgb,var(--cyan) 26%,transparent),transparent 66%)}
+#nx-bg .b3{width:40vw;height:40vw;left:34vw;top:30vh;background:radial-gradient(circle,color-mix(in srgb,var(--g) 14%,transparent),transparent 68%)}
+#nx-bg .fx{inset:-12%;opacity:.7;mix-blend-mode:screen;transition:opacity .6s}
+html.theme-fx #nx-bg{animation:nxPulse .6s ease-out}
+@keyframes nxPulse{0%{filter:brightness(1)}30%{filter:brightness(1.9) saturate(1.3)}100%{filter:none}}
+/* per-theme signature layers */
+html[data-nx-theme=violet] #nx-bg .fx,html:not([data-nx-theme]) #nx-bg .fx{background:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 33% 68%,#fff,transparent),radial-gradient(2px 2px at 58% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 76% 52%,#fff,transparent),radial-gradient(2px 2px at 90% 80%,#fff,transparent),radial-gradient(1.5px 1.5px at 46% 88%,#fff,transparent);opacity:.5}
+html[data-nx-theme=matrix] #nx-bg .fx{background:repeating-linear-gradient(90deg,transparent 0 30px,color-mix(in srgb,var(--g) 22%,transparent) 30px 31px),linear-gradient(180deg,transparent,color-mix(in srgb,var(--g) 40%,transparent) 55%,transparent);background-size:auto,100% 60vh;background-repeat:repeat,repeat-y;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000,transparent 80%);mask-image:radial-gradient(ellipse at 50% 40%,#000,transparent 80%)}
+html[data-nx-theme=ocean] #nx-bg .fx{background:repeating-radial-gradient(ellipse at 50% 130%,transparent 0 46px,color-mix(in srgb,var(--cyan) 16%,transparent) 48px 50px);transform-origin:50% 100%}
+html:is([data-nx-theme=amber],[data-nx-theme=sunset]) #nx-bg .fx{background:repeating-conic-gradient(from 0deg at 50% 108%,color-mix(in srgb,var(--g) 20%,transparent) 0 3deg,transparent 3deg 11deg);-webkit-mask-image:linear-gradient(0deg,#000,transparent 75%);mask-image:linear-gradient(0deg,#000,transparent 75%);transform-origin:50% 108%}
+html[data-nx-theme=rose] #nx-bg .fx{background:radial-gradient(circle at 18% 72%,color-mix(in srgb,var(--g) 30%,transparent) 0 46px,transparent 48px),radial-gradient(circle at 72% 28%,color-mix(in srgb,var(--cyan) 26%,transparent) 0 70px,transparent 72px),radial-gradient(circle at 86% 78%,color-mix(in srgb,var(--g) 24%,transparent) 0 34px,transparent 36px),radial-gradient(circle at 42% 16%,color-mix(in srgb,var(--cyan) 22%,transparent) 0 26px,transparent 28px)}
+html[data-nx-theme=mint] #nx-bg .fx{background:linear-gradient(115deg,transparent 28%,color-mix(in srgb,var(--g) 22%,transparent) 44%,transparent 60%),linear-gradient(115deg,transparent 48%,color-mix(in srgb,var(--cyan) 18%,transparent) 62%,transparent 78%);background-size:200% 100%}
+html[data-nx-theme=crimson] #nx-bg .fx{inset:-35%;background:conic-gradient(from 0deg,transparent 0 290deg,color-mix(in srgb,var(--g) 34%,transparent) 360deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 68%);mask-image:radial-gradient(circle,#000 0,transparent 68%);opacity:.55}
+html[data-nx-theme=mono] #nx-bg .fx{background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.07),transparent 70%)}
+@media(prefers-reduced-motion:no-preference){
+ #nx-bg .b1{animation:nxD1 24s ease-in-out infinite alternate}#nx-bg .b2{animation:nxD2 30s ease-in-out infinite alternate}#nx-bg .b3{animation:nxD3 20s ease-in-out infinite alternate}
+ @keyframes nxD1{to{transform:translate(14vw,10vh) scale(1.15)}}@keyframes nxD2{to{transform:translate(-12vw,-8vh) scale(1.2)}}@keyframes nxD3{to{transform:translate(-10vw,12vh) scale(.85)}}
+ html[data-nx-theme=violet] #nx-bg .fx,html:not([data-nx-theme]) #nx-bg .fx{animation:nxTw 5s ease-in-out infinite alternate}@keyframes nxTw{from{opacity:.15}to{opacity:.7}}
+ html[data-nx-theme=matrix] #nx-bg .fx{animation:nxRain 6s linear infinite}@keyframes nxRain{to{background-position:0 0,0 60vh}}
+ html[data-nx-theme=ocean] #nx-bg .fx{animation:nxSea 10s ease-in-out infinite alternate}@keyframes nxSea{to{transform:scale(1.18) rotate(1.5deg);opacity:.35}}
+ html:is([data-nx-theme=amber],[data-nx-theme=sunset]) #nx-bg .fx{animation:nxRay 80s linear infinite}@keyframes nxRay{to{transform:rotate(360deg)}}
+ html[data-nx-theme=rose] #nx-bg .fx{animation:nxBok 16s ease-in-out infinite alternate}@keyframes nxBok{to{transform:translateY(-40px) scale(1.06)}}
+ html[data-nx-theme=mint] #nx-bg .fx{animation:nxRib 14s linear infinite}@keyframes nxRib{to{background-position:200% 0}}
+ html[data-nx-theme=crimson] #nx-bg .fx{animation:nxRad 9s linear infinite}@keyframes nxRad{to{transform:rotate(360deg)}}
+ html[data-nx-theme=mono] #nx-bg .fx{animation:nxFl 3s steps(6) infinite alternate}@keyframes nxFl{to{opacity:.45}}
+}
+
+/* ===== NUXS 7.9.1 — subtler background ===== */
+#nx-bg .b1,#nx-bg .b2,#nx-bg .b3{opacity:.55;filter:blur(60px)}
+#nx-bg .fx{opacity:.28!important}
+html[data-nx-theme=violet] #nx-bg .fx,html:not([data-nx-theme]) #nx-bg .fx{opacity:.35!important}
+html[data-nx-theme=crimson] #nx-bg .fx{opacity:.22!important}
+html[data-nx-theme=matrix] #nx-bg .fx{opacity:.2!important}
+html[data-nx-theme=mono] #nx-bg .fx{opacity:.5!important}
+html.theme-fx #nx-bg{animation-name:nxPulseSoft}
+@keyframes nxPulseSoft{0%{filter:none}30%{filter:brightness(1.35)}100%{filter:none}}
+@media(prefers-reduced-motion:no-preference){
+ #nx-bg .b1{animation-duration:42s}#nx-bg .b2{animation-duration:50s}#nx-bg .b3{animation-duration:36s}
+ html[data-nx-theme=matrix] #nx-bg .fx{animation-duration:14s}
+ html[data-nx-theme=crimson] #nx-bg .fx{animation-duration:16s}
+ html[data-nx-theme=ocean] #nx-bg .fx{animation-duration:18s}
+ html[data-nx-theme=rose] #nx-bg .fx{animation-duration:28s}
+ html[data-nx-theme=mint] #nx-bg .fx{animation-duration:28s}
+ html:is([data-nx-theme=amber],[data-nx-theme=sunset]) #nx-bg .fx{animation-duration:140s}
+}
+
+/* ===== NUXS 8.0 — appearance controls ===== */
+:root{--nx-glass-a:.58}
+html body{--nx-fill:rgba(10,14,28,var(--nx-glass-a))}
+html body .win{background:var(--nx-surf),rgba(8,12,24,calc(var(--nx-glass-a) + .34))!important}
+html[data-nx-fx=off] #nx-bg{display:none}
+html[data-nx-fx=low] #nx-bg .fx{display:none}
+html[data-nx-fx=low] #nx-bg :is(.b1,.b2,.b3){animation:none!important}
+
+/* ===== NUXS 8.1 — heading icons + telemetry sparkline ===== */
+html body .hi>span:first-child::before{content:"";display:inline-block;width:14px;height:14px;margin-inline-end:7px;vertical-align:-2px;background:color-mix(in srgb,var(--g) 60%,#fff);-webkit-mask:var(--hi) center/contain no-repeat;mask:var(--hi) center/contain no-repeat}
+html body .hi-chart{--hi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8M15 7h6v6'/%3E%3C/svg%3E")}
+html body .hi-bolt{--hi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2 5 14h6l-1 8 8-12h-6z'/%3E%3C/svg%3E")}
+.nx-spark{position:relative;margin:8px 4px 2px;border-top:1px solid var(--nx-hair);padding-top:8px}
+.nx-spark canvas{width:100%;height:46px;display:block}
+.nx-spark span{position:absolute;top:10px;font:600 9px 'Manrope',sans-serif;letter-spacing:.5px;color:var(--tx-muted)}
+.nx-spark span:nth-of-type(1){inset-inline-start:2px}
+.nx-spark span:nth-of-type(2){inset-inline-start:34px;color:var(--cyan)}
+@media(max-width:960px){.nx-spark{display:none}}
+
+/* ===== NUXS 8.2 — splash, fullscreen, recent activity ===== */
+#nx-splash{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:radial-gradient(900px 600px at 50% 40%,color-mix(in srgb,var(--g) 20%,transparent),transparent 65%),#04060d;transition:opacity .7s ease,visibility .7s}
+#nx-splash.out{opacity:0;visibility:hidden}
+#nx-splash .sp-in{display:grid;justify-items:center;gap:14px}
+#nx-splash .sp-ring{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;border:1px solid var(--nx-hair2);background:linear-gradient(145deg,color-mix(in srgb,var(--g) 32%,#0b1020),#080c18);box-shadow:0 0 70px -8px color-mix(in srgb,var(--g) 70%,transparent);animation:nxSpIn .9s var(--nx-ease) both}
+#nx-splash svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#nx-splash b{font:800 30px Orbitron,sans-serif;letter-spacing:10px;color:#fff;animation:nxSpUp .8s .25s var(--nx-ease) both}
+#nx-splash small{font:600 10px Manrope,sans-serif;letter-spacing:5px;color:var(--tx-muted);animation:nxSpUp .8s .4s var(--nx-ease) both}
+#nx-splash .sp-bar{width:180px;height:2px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:10px}
+#nx-splash .sp-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,transparent,var(--g),var(--cyan));transform:translateX(-100%);animation:nxSpBar 1.5s .2s ease-in-out forwards}
+@keyframes nxSpIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes nxSpUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes nxSpBar{to{transform:translateX(0)}}
+#nx-recent{margin:2px 12px 10px;display:grid;gap:6px}
+#nx-recent h4{margin:4px 0 2px;font:700 10px Manrope,sans-serif;letter-spacing:.4px;color:var(--tx-muted)}
+#nx-recent div.r{display:grid;grid-template-columns:8px 1fr auto;gap:8px;align-items:center;font-size:11px;padding:5px 8px;border-radius:9px;background:rgba(255,255,255,.035)}
+#nx-recent div.r i{width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+#nx-recent div.r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nx-recent div.r em{font-style:normal;font-size:9px;color:var(--tx-muted)}
+#nx-recent .none{font-size:10.5px;color:var(--tx-muted);padding:2px 2px}
+#dash-timeline{overflow:auto}
+
+/* ===== NUXS 8.3 — large / ultrawide screens ===== */
+@media(min-width:2000px) and (min-height:900px){
+ html{zoom:1.3}
+ html body #os{max-width:1900px;margin-inline:auto}
+ html body #left{align-content:start}
+}
+@media(min-width:2000px){html body #os{max-width:1900px;margin-inline:auto}}
+
+/* ===== NUXS 9.0 — premium finish ===== */
+::selection{background:color-mix(in srgb,var(--g) 45%,transparent);color:#fff}
+#nx-bg::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");opacity:.05;mix-blend-mode:overlay}
+html body #center .title{background:linear-gradient(180deg,#fff 20%,color-mix(in srgb,var(--g) 55%,#fff));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 22px color-mix(in srgb,var(--g) 55%,transparent))}
+html body .brand b{background:linear-gradient(90deg,#fff,color-mix(in srgb,var(--g) 45%,#fff));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html body .planet-stage{position:relative}
+html body .planet-stage::after{content:"";position:absolute;left:12%;right:12%;bottom:-30px;height:24px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--g) 45%,transparent),transparent 70%);filter:blur(10px);pointer-events:none}
+/* agents */
+html body .agent-grid{flex:1;grid-auto-rows:1fr;gap:10px}
+html body .agent-tile{position:relative;overflow:hidden;padding:12px 14px;gap:12px;align-items:center}
+html body .agent-tile>b{width:38px;height:38px;border-radius:12px;font-size:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--g) 30%,transparent),color-mix(in srgb,var(--g) 8%,transparent));border:1px solid color-mix(in srgb,var(--g) 30%,transparent)}
+html body .agent-tile strong{font-size:12.5px;font-weight:700}
+html body .agent-tile small{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:999px;background:rgba(94,224,184,.1);font-size:9.5px}
+html body .agent-tile::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--g),transparent);opacity:.5;transform:translateX(-100%);animation:nxScan 4.5s ease-in-out infinite}
+html body .agent-tile:nth-child(2)::after{animation-delay:.6s}html body .agent-tile:nth-child(3)::after{animation-delay:1.2s}html body .agent-tile:nth-child(4)::after{animation-delay:1.8s}
+@keyframes nxScan{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+html body #dash-agents{display:flex;flex-direction:column}
+/* insights */
+html body .insight-stats b{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:0}
+html body .insight-stats b>span{font:700 24px Orbitron,'Manrope',sans-serif;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--g) 50%,#fff));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html body .insight-stats small{font:500 10px 'Manrope',sans-serif;color:var(--tx-muted)}
+html body .insight-wave span{border-radius:4px}
+/* nav + dock + panels */
+html body .nav.active i{background:color-mix(in srgb,var(--g) 22%,transparent);border-color:color-mix(in srgb,var(--g) 50%,transparent)}
+html body .nav.active::before{content:"";position:absolute;inset-inline-start:-1px;top:20%;bottom:20%;width:3px;border-radius:3px;background:var(--g);box-shadow:0 0 12px var(--g)}
+html body .nav{position:relative}
+html body .dock{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 50px -16px rgba(0,0,0,.9),0 0 60px -20px color-mix(in srgb,var(--g) 40%,transparent)!important}
+html body .panel h3{padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--nx-hair)}
+html body .qa button{transition:transform .2s var(--nx-ease),background .2s,border-color .2s,box-shadow .2s}
+html body .qa button:active{transform:scale(.96)}
+html body .pill .led,html body .dot{box-shadow:0 0 0 3px color-mix(in srgb,currentColor 18%,transparent)}
+
+html body .agent-grid{min-height:0;gap:8px}
+html body .agent-tile{padding:6px 12px;gap:10px;min-height:0}
+html body .agent-tile>b{width:32px;height:32px;border-radius:10px;font-size:14px}
+html body .agent-tile small{margin-top:1px}
+html body .agent-feed:empty{display:none}
+
+/* ===== NUXS 10 — premium refinement ===== */
+html[lang=ar] body,html[lang=ar] body :is(.btn,.nav,.qa button,.panel h3,.nx-cmd,.nx-cp,.agent-tile,.tag){font-family:'Cairo','Manrope',system-ui,sans-serif}
+html body :is(.clock b,.gauge,.insight-stats,.net,.arcade-strip,.nx-cmd kbd,#arc-best){font-variant-numeric:tabular-nums}
+
+/* hero: a human greeting instead of the raw GPU string, then one command bar */
+html body #center .tag{background:none!important;border:0!important;padding:0;max-width:min(92%,440px);font:500 13px/1.5 'Manrope','Cairo',sans-serif;letter-spacing:.1px;text-transform:none;color:var(--tx-muted);opacity:1;display:inline-flex;align-items:center;gap:9px;white-space:normal;text-align:center}
+html body #center .tag::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#5ee0b8;box-shadow:0 0 0 3px rgba(94,224,184,.16)}
+html body #center .tag.off::before{background:#ff6b81;box-shadow:0 0 0 3px rgba(255,107,129,.16)}
+.nx-cmd{position:relative;z-index:3;display:flex;align-items:center;gap:12px;width:min(400px,86%);height:46px;padding:0 8px 0 16px;margin-top:6px;border-radius:999px;cursor:text;text-align:start;color:var(--tx-muted);font:500 13.5px 'Manrope','Cairo',sans-serif;
+ background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.025)),rgba(10,14,28,.55);border:1px solid var(--nx-hair2);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 18px 40px -18px rgba(0,0,0,.9),0 12px 50px -16px color-mix(in srgb,var(--g) 55%,transparent);
+ -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);transition:border-color .25s,color .25s,transform .25s var(--nx-ease),box-shadow .25s}
+.nx-cmd svg{flex:none;width:18px;height:18px;fill:none;stroke:color-mix(in srgb,var(--g) 55%,#fff);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nx-cmd span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nx-cmd kbd{flex:none;font:600 11px 'Manrope',sans-serif;letter-spacing:.3px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--nx-hair);color:var(--tx)}
+@media(hover:hover){.nx-cmd:hover{border-color:color-mix(in srgb,var(--g) 60%,transparent);color:var(--tx);transform:translateY(-1px)}}
+.nx-cmd:focus-visible{outline:0;border-color:var(--g);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 0 0 3px color-mix(in srgb,var(--g) 28%,transparent)}
+@media(min-width:961px){
+ html body #center{gap:8px}
+ html body #center .planet-stage{width:min(19vh,190px)}
+ html body #center .title{margin:2px 0 0;font-size:clamp(18px,2vw,24px)}
+}
+@media(min-width:961px) and (max-height:720px){.nx-cmd{display:none}html body #center .planet-stage{width:min(23vh,190px)}}
+@media(max-width:960px){.nx-cmd kbd{display:none}.nx-cmd{width:min(420px,92%);padding-inline-end:16px}}
+
+/* panel headings: one voice, sentence case, one icon style */
+html body .panel h3{display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 13px/1.2 'Manrope','Cairo',sans-serif;letter-spacing:.1px;text-transform:none}
+html body .hi-agents{--hi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E")}
+html body .hi-pulse{--hi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-4l-3 9L9 3l-3 9H2'/%3E%3C/svg%3E")}
+html body .hi-clock{--hi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
+
+/* sidebar: flat list, only the active item carries a surface */
+html body #left .nav{background:transparent!important;border-color:transparent!important;border-radius:12px}
+html body #left .nav.active{background:color-mix(in srgb,var(--g) 13%,rgba(255,255,255,.03))!important}
+@media(hover:hover){html body #left .nav:hover{background:rgba(255,255,255,.05)!important;border-color:transparent!important;box-shadow:none!important;transform:none}}
+
+/* agents: rows with hairlines instead of boxes inside a box */
+html body #dash-agents .agent-grid{gap:0 28px!important;grid-auto-rows:minmax(0,1fr)}
+html body #dash-agents .agent-tile{background:transparent!important;border:0!important;border-bottom:1px solid var(--nx-hair)!important;border-radius:0!important;box-shadow:none!important;padding:6px 4px!important}
+html body #dash-agents .agent-tile:nth-last-child(-n+2){border-bottom-color:transparent!important}
+html body .agent-tile>b{display:grid;place-items:center;color:color-mix(in srgb,var(--g) 40%,#fff)}
+html body .agent-tile>b svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .agent-tile small{background:none!important;padding:0!important;margin-top:2px;color:#5ee0b8}
+html body .agent-tile::after{animation:none!important;transform:none!important;inset:0!important;height:auto!important;opacity:0;background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),rgba(var(--neon-rgb),.14),transparent 62%)!important}
+@media(hover:hover){html body #dash-agents .agent-tile:hover{background:rgba(255,255,255,.03)!important;transform:none!important}html body .agent-tile:hover::after{opacity:1}}
+
+/* telemetry sparkline: legend row above the chart, no overlap */
+html body .nx-spark{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding-top:10px}
+html body .nx-spark canvas{order:2;flex:0 0 100%;height:46px}
+html body .nx-spark span{position:static!important;display:inline-flex;align-items:center;gap:6px;font:600 10px 'Manrope',sans-serif;letter-spacing:.2px;color:var(--tx-muted)}
+html body .nx-spark span::before{content:"";width:12px;height:2px;border-radius:2px;background:var(--g)}
+html body .nx-spark span:nth-of-type(2)::before{background:var(--cyan)}
+html body .nx-spark span:nth-of-type(2){color:var(--tx-muted)}
+
+@media(min-width:961px){html body #rightcol>.panel:first-child>.subnote{display:none}}
+html body .nx-spark{padding-top:8px;margin-top:6px}
+/* arcade strip */
+html body .arcade-strip{padding:9px 10px 9px 14px;border-radius:14px;gap:12px}
+html body .arcade-strip b{display:flex;align-items:center;gap:8px;font:700 12px 'Manrope','Cairo',sans-serif;letter-spacing:.1px;white-space:nowrap}
+html body .arcade-strip b svg{width:17px;height:17px;fill:none;stroke:color-mix(in srgb,var(--g) 55%,#fff);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body #arc-best{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:11px}
+html body #arc-best em{font-style:normal;font-weight:700;color:#fff}
+html body #arc-best em i{font-style:normal;font-weight:500;color:var(--tx-muted);margin-inline-end:5px}
+
+/* command palette (Ctrl/Cmd+K) */
+.nx-cp{background:rgba(3,6,14,.62)!important;-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);padding-top:16vh!important}
+.nx-cp>.panel{width:min(560px,92vw)!important;padding:10px!important;border-radius:20px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 90px -20px rgba(0,0,0,.95),0 0 80px -30px color-mix(in srgb,var(--g) 60%,transparent)!important}
+.nx-cp #cp-q{height:48px;padding:0 14px!important;font-size:15px;border-radius:12px!important}
+.nx-cp #cp-l{gap:2px!important;margin-top:8px!important}
+.nx-cp #cp-l .btn{background:transparent!important;border-color:transparent!important;border-radius:10px;padding:10px 12px;font-weight:600;font-size:13px;justify-content:flex-start;box-shadow:none!important;transform:none!important}
+.nx-cp #cp-l .btn.sel{background:color-mix(in srgb,var(--g) 16%,rgba(255,255,255,.04))!important;border-color:color-mix(in srgb,var(--g) 40%,transparent)!important;color:#fff}
+.nx-cp-foot{display:flex;gap:16px;margin-top:8px;padding:10px 6px 2px;border-top:1px solid var(--nx-hair);font:500 11px 'Manrope','Cairo',sans-serif;color:var(--tx-muted)}
+.nx-cp-foot span{display:inline-flex;align-items:center;gap:5px}
+.nx-cp-foot kbd{font:600 10px 'Manrope',sans-serif;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid var(--nx-hair);color:var(--tx)}
+/* fixes found in testing: centred greeting on mobile, header that wraps instead of clipping, arcade scores in RTL, window elevation */
+html body #center .tag{align-self:center}
+@media(max-width:960px){html body header .right{flex-wrap:wrap!important;justify-content:center!important;gap:8px 4px!important}html body header .right>.pill{display:none}}
+@media(min-width:961px) and (max-height:800px){html body .nx-spark{display:none}}
+/* agents panel: rows keep their natural height; the activity feed never squeezes them */
+html body #dash-agents .agent-grid{flex:0 0 auto!important;grid-auto-rows:auto!important}
+html body #dash-agents .agent-tile{min-height:46px}
+html body #dash-agents .agent-feed{flex:none;margin-top:6px}
+html body #dash-agents .agent-feed>div:nth-child(n+2){display:none}
+html body #dash-agents .agent-feed>div{padding:5px 10px;font-size:11px}
+html body #arc-best em{display:inline-flex;align-items:baseline;gap:5px}
+html body #arc-best em i{margin-inline-end:0}
+html body div.win{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(255,255,255,.04),0 50px 100px -30px rgba(0,0,0,.95)!important}
+@media(prefers-reduced-motion:reduce){.nx-cmd{transition:none}}
 </style>
 <script>var NXG='139,124,255',NXGH='#8b7cff';</script>
 </head>
 <body>
+<div id="nx-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="fx"></i></div>
 <canvas id="space-canvas"></canvas>
 <div class="planetary-halo"></div>
 
@@ -1031,16 +1304,17 @@ html body #os>header{background:transparent!important;border:0!important;box-sha
   <button id="control-center-btn" class="btn control-center-btn" type="button" data-nolang aria-label="Control Center" title="Control Center"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
   <button id="language-toggle" class="btn lang-btn" type="button" data-nolang aria-label="Language · اللغة" title="English / العربية"><span data-l="en">EN</span><span data-l="ar">عربي</span></button>
   <div class="clock"><b id="time">--:--</b><span id="date">---</span></div>
+  <button class="btn control-center-btn" id="nx-fs" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button class="pw" id="pwr" aria-label="Power" title="Suspend / Power">⏻</button>
  </div>
 </header>
 
 <aside id="left" class="panel">
  <div class="ai-card">
-  <div class="ai-orb">🧠</div>
+  <div class="ai-orb"><svg class="nxi" viewBox="0 0 24 24" style="width:26px;height:26px;color:#fff"><path d="m12 3 2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></div>
   <b>NUXS AI</b>
   <span id="ai-mode-lbl">Planetary Core + API Ready</span>
-  <button class="mic" id="mic" aria-label="Voice input" title="Speak to NUXS AI">🎙️</button>
+  <button class="mic" id="mic" aria-label="Voice input" title="Speak to NUXS AI"><svg class="nxi" viewBox="0 0 24 24" style="width:18px;height:18px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
  </div>
  <div class="nav-list">
   <button class="nav" data-app="security"><i>🛡️</i>Security & Audit</button>
@@ -1093,17 +1367,18 @@ html body #os>header{background:transparent!important;border:0!important;box-sha
 
 <div id="rightcol">
  <section class="panel">
-  <h3><span>📈 Live Telemetry</span><span id="cores-lbl" style="font-size:11px;color:var(--cyan)"></span></h3>
+  <h3 class="hi hi-chart" title="Browser-side estimates: event-loop delay, JS heap/storage proxy & measured frame rate"><span>Live Telemetry</span><span id="cores-lbl" style="font-size:11px;color:var(--cyan)"></span></h3>
   <div class="subnote">Browser-side estimates: event-loop delay, JS heap/storage proxy & measured frame rate</div>
   <div class="gauges" id="gauges"></div>
   <div class="net">
    <div>RTT Ping: <b id="ping-val" style="color:var(--cyan)">Measuring…</b><br>Link: <b id="link-val">—</b></div>
    <div style="text-align:right"><span class="dot" id="online-dot"></span><b id="online-txt">Checking</b><br><small id="stor-lbl" style="color:var(--tx-muted)">Storage: —</small></div>
   </div>
- </section>
+ <div class="nx-spark"><canvas id="nx-spark" height="46"></canvas><span>CPU</span><span>FPS</span></div>
+  </section>
 
  <section class="panel">
-  <h3><span>⚡ Quick Access</span><span style="font-size:11px;color:var(--tx-muted)">APPS</span></h3>
+  <h3 class="hi hi-bolt"><span>Quick Access</span><span style="font-size:11px;color:var(--tx-muted)">APPS</span></h3>
   <div class="qa">
    <button data-app="browser"><i>🌐</i>Browser</button>
    <button data-app="files"><i>📁</i>Files</button>
@@ -1125,28 +1400,29 @@ html body #os>header{background:transparent!important;border:0!important;box-sha
 </div>
 
 <section class="panel dash-agents" id="dash-agents">
- <h3><span>ACTIVE AGENTS</span><span class="live-label">● LIVE</span></h3>
+ <h3 class="hi hi-agents"><span>Active Agents</span><span class="live-label">● LIVE</span></h3>
  <div class="agent-grid">
-  <div class="agent-tile"><b>⌘</b><span><strong>Coding Agent</strong><small id="ag-code">● Ready</small></span></div>
-  <div class="agent-tile"><b>⌕</b><span><strong>Research Agent</strong><small id="ag-res">● Ready</small></span></div>
-  <div class="agent-tile"><b>▤</b><span><strong>Memory Agent</strong><small id="ag-mem">● Ready</small></span></div>
-  <div class="agent-tile"><b>◎</b><span><strong>Browser Agent</strong><small id="ag-br">● Standby</small></span></div>
+  <div class="agent-tile"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></b><span><strong>Coding Agent</strong><small id="ag-code">● Ready</small></span></div>
+  <div class="agent-tile"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></b><span><strong>Research Agent</strong><small id="ag-res">● Ready</small></span></div>
+  <div class="agent-tile"><b><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></b><span><strong>Memory Agent</strong><small id="ag-mem">● Ready</small></span></div>
+  <div class="agent-tile"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.3 3.5 8.5s-1 6-3.5 8.5M12 3.5C9.5 6 8.5 8.8 8.5 12s1 6 3.5 8.5"/></svg></b><span><strong>Browser Agent</strong><small id="ag-br">● Standby</small></span></div>
  </div>
  <div class="agent-feed" id="agent-feed"></div>
 </section>
 <section class="panel dash-memory" id="dash-memory">
- <h3><span>SYSTEM INSIGHTS</span><span class="live-label">OPTIMAL</span></h3>
+ <h3 class="hi hi-pulse"><span>System Insights</span><span class="live-label">OPTIMAL</span></h3>
  <div class="insight-layout">
   <div class="insight-wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="insight-stats"><b><span id="ins-mem">0</span> <small>Memory items</small></b><b><span id="ins-win">0</span> <small>Open windows</small></b><b><span id="ins-task">0</span> <small>Open missions</small></b></div>
  </div>
  <div class="provider-strip"><span>✦ OpenAI <small>Ready</small></span><span>◈ Groq <small>Optional</small></span><span>⌘ Local AI <small>Browser</small></span></div>
- <div class="arcade-strip"><b>🎮 NUXS ARCADE</b><small id="arc-best">—</small><button class="btn" data-app="games" type="button">Play</button></div>
+ <div class="arcade-strip"><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M7 12h4M9 10v4M15.5 13h.01M18 11h.01"/></svg>NUXS Arcade</b><small id="arc-best">—</small><button class="btn" data-app="games" type="button">Play</button></div>
 </section>
 <section class="panel dash-timeline" id="dash-timeline">
- <h3><span>MISSION TIMELINE</span><span class="live-label">TODAY</span></h3>
+ <h3 class="hi hi-clock"><span>Mission Timeline</span><span class="live-label">TODAY</span></h3>
  <div class="timeline-list" id="tl-list"></div>
-</section>
+<div id="nx-recent"></div>
+ </section>
 <div id="dockwrap">
  <div class="dock">
   <button data-app="apps" aria-label="All Apps" title="All Apps">⠿</button>
@@ -1173,6 +1449,7 @@ html body #os>header{background:transparent!important;border:0!important;box-sha
 </aside>
 <div id="window-shelf" aria-label="Minimized windows"></div>
 <div id="boot" tabindex="0"><div style="font-size:40px;letter-spacing:4px">NUXS OS</div><div id="bt">Suspending…</div></div>
+<div id="nx-splash" aria-hidden="true"><div class="sp-in"><div class="sp-ring"><svg viewBox="0 0 24 24"><path d="M5 19V5l14 14V5"/></svg></div><b>NUXS OS</b><small>AI COMMAND CENTER</small><div class="sp-bar"><i></i></div></div></div>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -1361,6 +1638,8 @@ function safeEvaluateMath(rawExpr){
   if(/[a-zA-Z]/.test(ch)){
    let id='';
    while(i<expr.length && /[a-zA-Z]/.test(expr[i]))id+=expr[i++].toLowerCase();
+   const pv=tokens[tokens.length-1];
+   if(pv && (pv.type==='num' || pv.val===')'))tokens.push({type:'op',val:'*'});
    if(id==='pi'){tokens.push({type:'num',val:Math.PI});continue;}
    if(id==='e'){tokens.push({type:'num',val:Math.E});continue;}
    if(['sin','cos','tan','sqrt','log','ln','abs'].includes(id)){tokens.push({type:'func',val:id});continue;}
@@ -1368,7 +1647,8 @@ function safeEvaluateMath(rawExpr){
   }
   if('+-*/%^()'.includes(ch)){
    const prev=tokens[tokens.length-1];
-   if(ch==='-' && (!prev || prev.type==='op' || prev.val==='('))tokens.push({type:'num',val:0});
+   if(ch==='-' && (!prev || prev.type==='op' || prev.val==='(')){tokens.push({type:'func',val:'neg'});i++;continue;}
+   if(ch==='+' && (!prev || prev.type==='op' || prev.val==='(')){i++;continue;}
    if(ch==='(' && prev && (prev.type==='num' || prev.val===')'))tokens.push({type:'op',val:'*'});
    tokens.push({type:(ch==='('||ch===')')?'paren':'op',val:ch});
    i++;continue;
@@ -1408,7 +1688,8 @@ function safeEvaluateMath(rawExpr){
   else if(t.type==='func'){
    if(st.length<1)throw new Error('Missing operand');
    const a=st.pop();
-   if(t.val==='sin')st.push(Math.sin(a*Math.PI/180));
+   if(t.val==='neg')st.push(-a);
+   else if(t.val==='sin')st.push(Math.sin(a*Math.PI/180));
    else if(t.val==='cos')st.push(Math.cos(a*Math.PI/180));
    else if(t.val==='tan')st.push(Math.tan(a*Math.PI/180));
    else if(t.val==='sqrt'){if(a<0)throw new Error('Negative sqrt');st.push(Math.sqrt(a));}
@@ -1457,11 +1738,11 @@ function detectGPU(){
  }catch{return {renderer:'Detection Blocked'}}
 }
 const gpuInfo=detectGPU();
-$('#gpu-banner').textContent=gpuInfo.renderer.slice(0,48);
+$('#gpu-banner').title=gpuInfo.renderer;
 
 const cores=navigator.hardwareConcurrency||1;
 const deviceMemGB=navigator.deviceMemory||null;
-$('#cores-lbl').textContent=`${cores} CORES${deviceMemGB?` · ${deviceMemGB>=8?'8GB+':deviceMemGB+'GB'}`:''}`;
+$('#cores-lbl').textContent=`\u2066${cores}\u2069 CORES${deviceMemGB?` · \u2066${deviceMemGB>=8?'8GB+':deviceMemGB+'GB'}\u2069`:''}`;
 
 let fps=60, frameCount=0, lastFpsTime=performance.now();
 let lastTickTime=performance.now(), eventLoopLagMs=0, frameMsAvg=16.7, bestFrameMs=16.7, framesSeen=0, longTaskMs=0;
@@ -1597,8 +1878,9 @@ function sampleRealTelemetry(){
   const used=performance.memory.usedJSHeapSize/1048576,limit=performance.memory.jsHeapSizeLimit/1048576,total=performance.memory.totalJSHeapSize/1048576;
   Object.assign(ramInfo,{mode:'heap',usedMB:used,limitMB:limit,totalMB:total});
   /* Chrome only exposes this tab's JS heap (not system RAM). Heap-fill = used / allocated heap, so the gauge actually moves. */
-  metrics.ram=Math.max(.2,Math.min(100,(used/Math.max(1,limit))*100));
-  metricSub.ram=`${Math.round(used)}MB / ${(limit/1024).toFixed(1)}GB`;
+  /* % of a 512MB working budget (heap limit is several GB and heap-allocated is always ~used, so neither makes a useful gauge) */
+  metrics.ram=Math.max(.2,Math.min(100,(used/512)*100));
+  metricSub.ram=`${used.toFixed(used<100?1:0)}MB / ${limit>=1024?(limit/1024).toFixed(1)+'GB':Math.round(limit)+'MB'}`;
  }else{
   const used=estimateAppMemoryMB(),budget=256;
   Object.assign(ramInfo,{mode:'estimate',usedMB:used,limitMB:budget,totalMB:used});
@@ -1607,7 +1889,7 @@ function sampleRealTelemetry(){
  }
  try{const rv=document.getElementById('v-ram');if(rv&&rv.parentElement)rv.parentElement.title=nuxsIsAr()
   ?'ذاكرة تبويب NUXS فقط (JS heap). المتصفحات مبتسمحش بقراءة رام الجهاز الحقيقية. النسبة = المستخدم ÷ حد الـ heap.'
-  :'Memory of this NUXS tab only (JS heap). Browsers cannot read real system RAM. Percent = used ÷ heap limit.';}catch{}
+  :'Memory of this NUXS tab only (JS heap). Browsers cannot read real system RAM. Percent = used ÷ 512MB working budget.';}catch{}
 
  /* GPU/render load = how far frame time is above this display's best frame time */
  const over=Math.max(0,frameMsAvg/Math.max(5,bestFrameMs)-1);
@@ -1623,9 +1905,9 @@ function sampleRealTelemetry(){
  }
  metricHistory.fps.push(fps);if(metricHistory.fps.length>60)metricHistory.fps.shift();
 
- let stor=`Saved: ${formatBytes(getStorageBytes())}`;
- if(storageEst&&storageEst.quota)stor+=` · ${formatBytes(storageEst.usage||0)} / ${formatBytes(storageEst.quota)}`;
- const sl=document.getElementById('stor-lbl');if(sl)sl.textContent=stor;
+ let stor=`Saved: \u2066${formatBytes(getStorageBytes())}`;
+ if(storageEst&&storageEst.quota)stor+=` · Browser: ${formatBytes(storageEst.usage||0)} of ${formatBytes(storageEst.quota)}`;
+ const sl=document.getElementById('stor-lbl');if(sl)sl.textContent=stor+'\u2069';
 }
 
 function runCpuPulse(){
@@ -1664,8 +1946,9 @@ function win(title,html,init,opts={}){
  const w=document.createElement('div');
  w.className='win';
  if(opts.width)w.style.width=opts.width;
- w.style.left=Math.max(16,(70+n*26)%260+130)+'px';
- w.style.top=Math.max(76,(90+n*26)%130)+'px';
+ {const k=document.querySelectorAll('.win').length%8,ww=parseInt(opts.width)||560;
+ w.style.left=Math.max(16,Math.min(innerWidth-ww-16,(innerWidth-ww)/2-110+k*34))+'px';
+ w.style.top=Math.max(76,Math.min(innerHeight-420,92+k*30))+'px';}
  n++;
  w.style.zIndex=++z;
  w.innerHTML=`<div class="wb"><span>${title}</span><div class="w-ctrls"><button class="w-min" aria-label="Minimize" title="Minimize">−</button><button class="w-max" aria-label="Maximize" title="Maximize">⛶</button><button class="w-cls" aria-label="Close" title="Close">✕</button></div></div><div class="wc">${html}</div>`;
@@ -2332,14 +2615,15 @@ async function generateRealAIResponse(prompt){
  const q=prompt.trim();
  const l=q.toLowerCase();
  const command=normalizeJarvisCommand(q);
+ const tailOf=re=>{const m=command.match(re);if(!m)return null;const k=m[0].trim().split(' ').length;return q.trim().split(/\s+/).slice(k).join(' ').trim();};
  // JARVIS local command router: safe, explicit actions within NUXS only.
  const openMatch=command.match(/^(?:open|launch|run|افتح)\s+(.+)$/i);
  if(openMatch){
   const raw=openMatch[1].trim().toLowerCase();
-  const aliases={games:'games',code:'code',editor:'code','المحرر':'code','محرر الاكواد':'code','محرر الأكواد':'code',music:'music',youtube:'youtube',yt:'youtube',webgames:'webgames','ألعاب الويب':'webgames','gta':'webgames','يوتيوب':'youtube','اليوتيوب':'youtube',present:'present',presentation:'present','وضع العرض':'present','عرض تقديمي':'present',player:'music','الموسيقى':'music','موسيقى':'music','المشغل':'music',pomodoro:'pomodoro','بومودورو':'pomodoro',draw:'draw',paint:'draw','الرسم':'draw','رسم':'draw',game:'games',arcade:'games','nuxs arcade':'games',snake:'games','لعبه':'games','لعبة':'games','العاب':'games','الالعاب':'games','الألعاب':'games','الاركيد':'games','الأركيد':'games',home:'ai',jarvis:'ai',assistant:'ai','المساعد':'ai','جارفيس':'ai','الذكاء الاصطناعي':'ai',automation:'automation','الأتمتة':'automation','automation studio':'automation',browser:'browser','المتصفح':'browser',files:'files','الملفات':'files',calculator:'calc',calc:'calc','الحاسبه':'calc','اله حاسبه':'calc',tasks:'tasks','المهام':'tasks',security:'security','الامان':'security',network:'network','الشبكه':'network',settings:'settings','الاعدادات':'settings',agents:'agents','الوكلاء':'agents',terminal:'terminal','الطرفيه':'terminal',store:'store','المتجر':'store',media:'media','الوسائط':'media'};
+  const aliases={calendar:'calendar','التقويم':'calendar','الاجندا':'calendar',knowledge:'knowledge','المعرفه':'knowledge','الذاكره':'knowledge',performance:'perf','الاداء':'perf','الملاحظات':'store',notes:'store','مركز التحكم':'control','control center':'control',fileintel:'fileintel','ذكاء الملفات':'fileintel',games:'games',code:'code',editor:'code','المحرر':'code','محرر الاكواد':'code','محرر الأكواد':'code',music:'music',youtube:'youtube',yt:'youtube',webgames:'webgames','ألعاب الويب':'webgames','gta':'webgames','يوتيوب':'youtube','اليوتيوب':'youtube',present:'present',presentation:'present','وضع العرض':'present','عرض تقديمي':'present',player:'music','الموسيقى':'music','موسيقى':'music','المشغل':'music',pomodoro:'pomodoro','بومودورو':'pomodoro',draw:'draw',paint:'draw','الرسم':'draw','رسم':'draw',game:'games',arcade:'games','nuxs arcade':'games',snake:'games','لعبه':'games','لعبة':'games','العاب':'games','الالعاب':'games','الألعاب':'games','الاركيد':'games','الأركيد':'games',home:'ai',jarvis:'ai',assistant:'ai','المساعد':'ai','جارفيس':'ai','الذكاء الاصطناعي':'ai',automation:'automation','الأتمتة':'automation','automation studio':'automation',browser:'browser','المتصفح':'browser',files:'files','الملفات':'files',calculator:'calc',calc:'calc','الحاسبه':'calc','اله حاسبه':'calc',tasks:'tasks','المهام':'tasks',security:'security','الامان':'security',network:'network','الشبكه':'network',settings:'settings','الاعدادات':'settings',agents:'agents','الوكلاء':'agents',terminal:'terminal','الطرفيه':'terminal',store:'store','المتجر':'store',media:'media','الوسائط':'media'};
   const appId=aliases[raw];
   if(appId&&typeof apps!=='undefined'&&apps[appId]){apps[appId]();logAudit('JARVIS opened app: '+appId);return 'JARVIS: تم فتح '+raw+' داخل NUXS.';}
-  return 'JARVIS: لم أتعرف على التطبيق. جرّب: افتح المتصفح، افتح الملفات، افتح المهام، افتح الإعدادات.';
+  if(!state.aiConfig.endpoint)return 'JARVIS: لم أتعرف على التطبيق. جرّب: افتح المتصفح، افتح الملفات، افتح المهام، افتح الإعدادات.';
  }
  if(/^(?:system status|حاله النظام|status)$/i.test(command)){
   return `NUXS SYSTEM STATUS\nNetwork: ${navigator.onLine?'Online':'Offline'}\nCPU event-loop estimate: ${metrics.cpu}%\nTab memory: ${metricSub.ram} (heap fill ${metrics.ram}%)\nFPS: ${fps}\nFiles: ${state.files.filter(f=>!f.trashed).length}\nTasks: ${state.tasks.length}\nMemory entries: ${state.memory.length}\nStorage: ${formatBytes(getStorageBytes())}`;
@@ -2378,11 +2662,11 @@ async function generateRealAIResponse(prompt){
   return `تم حذف ${matches.length} مهمة.`;
  }
  if(/^(?:remember|تذكر|احفظ في الذاكره|احفظ بالذاكره)\s+(.+)$/i.test(command)){
-  const memo=command.replace(/^(?:remember|تذكر|احفظ في الذاكره|احفظ بالذاكره)\s+/i,'').trim();
+  const memo=tailOf(/^(?:remember|تذكر|احفظ في الذاكره|احفظ بالذاكره)\s+/i)||'';
   if(memo){if(!jarvisAuthorizeWrite('Save memory / حفظ في الذاكرة',memo))return 'JARVIS: تم إلغاء العملية؛ لم يتم حفظ أي شيء.';state.memory.unshift({id:'m_'+Date.now(),title:'JARVIS Memory',text:memo,created:Date.now()});saveState();logAudit('JARVIS memory saved');return 'JARVIS: حفظت المعلومة في ذاكرة NUXS.';}
  }
  if(/^(?:create task|add task|مهمه جديده|اضف مهمه|ضيف مهمه|اعمل مهمه)\s+(.+)$/i.test(command)){
-  const task=command.replace(/^(?:create task|add task|مهمه جديده|اضف مهمه|ضيف مهمه|اعمل مهمه)\s+/i,'').trim();
+  const task=tailOf(/^(?:create task|add task|مهمه جديده|اضف مهمه|ضيف مهمه|اعمل مهمه)\s+/i)||'';
   if(task){if(!jarvisAuthorizeWrite('Create task / إنشاء مهمة',task))return 'JARVIS: تم إلغاء العملية؛ لم تتم إضافة المهمة.';state.tasks.unshift({id:'t_'+Date.now(),title:task,priority:'Normal',done:false,created:Date.now()});saveState();logAudit('JARVIS task created: '+task);return 'JARVIS: أضفت المهمة: '+task;}
  }
 
@@ -2432,9 +2716,9 @@ async function generateRealAIResponse(prompt){
   return state.memory.length?state.memory.map(m=>'• '+m.text).join('\n'):'No saved memories yet.';
  }
 
- const askM=command.match(/^(?:اسال ملفاتك|اسال ملفاتي|اسال|\/ask|ask)\s*(.*)$/i);
+ const askM=command.match(/^(?:اسال ملفاتك|اسال ملفاتي|\/ask|ask files)(?:\s+(.*))?$/i);
  if(askM){
-  const query=askM[1].trim();
+  const query=(askM[1]||'').trim();
   if(!query)return 'اكتب سؤالك بعد الأمر، مثال: /ask إيه فكرة المشروع؟';
   const terms=nuxsNorm(query).split(' ').map(w=>w.replace(/^ال/,'')).filter(w=>w.length>2);
   const hits=[];
@@ -2454,11 +2738,12 @@ async function generateRealAIResponse(prompt){
  }
  const remM=command.match(/^(?:remind me in|ذكرني بعد)\s+(\d+)\s*(?:min|minutes?|دقيقه|دقايق|دقائق)?\s+(.+)$/i);
  if(remM){
-  const mins=Math.min(+remM[1],1440),title=q.replace(/^\S+(?:\s+\S+)*?\s*\d+\s*\S*\s+/,'').trim()||remM[2];
-  state.tasks.unshift({id:'t_'+Date.now(),title:remM[2],priority:'High',done:false,created:Date.now(),due:Date.now()+mins*60000});
-  saveState();logAudit('Reminder set: '+remM[2]);
+  const mins=Math.max(1,Math.min(+remM[1],1440));
+  const om=q.match(/(\d+)\s*(?:min(?:utes?)?|دقيق[ةه]|دقايق|دقائق)?\s+(.+)$/i);const rtitle=om?om[2].trim():remM[2];
+  state.tasks.unshift({id:'t_'+Date.now(),title:rtitle,priority:'High',done:false,created:Date.now(),due:Date.now()+mins*60000});
+  saveState();logAudit('Reminder set: '+rtitle);
   try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();}catch{}
-  return `تمام، هفكّرك بعد ${mins} دقيقة: ${remM[2]}`;
+  return `تمام، هفكّرك بعد ${mins} دقيقة: ${rtitle}`;
  }
  if(l==='/present'){setTimeout(startPresentation,300);return 'بدأ وضع العرض التقديمي.';}
  if(l==='/demo'){setTimeout(startDemo,300);return 'بدأ وضع العرض: بيانات تجريبية وجولة إرشادية.';}
@@ -2687,7 +2972,7 @@ const NUXS_ARCADE=(()=>{
    boom(e.x,e.y,e.type==='tank'?'#ff9a4d':e.type==='dart'?'#ffe14d':'#b35cff',e.type==='boss'?60:14,e.type==='boss'?320:200);
    if(e.type==='boss'){G.shake=14;G.score+=500;for(let i=0;i<4;i++)dropPU(e.x+rnd(-40,40),e.y+rnd(-20,20));sfx.boom();}
    else{sfx.boom();if(Math.random()<.11)dropPU(e.x,e.y);}
-   G.en.splice(G.en.indexOf(e),1);
+   {const ix=G.en.indexOf(e);if(ix<0)return;G.en.splice(ix,1);}
     if(e.type==='splitter'){for(const sd of [-1,1])G.en.push({type:'dart',x:e.x+sd*14,y:e.y,w:24,h:26,hp:1,max:1,vy:150*DF().spd,vx:sd*90,pts:20});}
     if(e===G.boss)G.boss=null;
   }
@@ -3459,7 +3744,7 @@ const apps={
      inp.value=url;
      tab.title=url.replace(/^https?:\/\//,'');
      renderTabs();
-     viewEl.innerHTML=`<iframe src="${url}" title="Web page" referrerpolicy="no-referrer" style="width:100%;height:100%;min-height:300px;border:0;background:#fff"></iframe>
+     viewEl.innerHTML=`<iframe src="${esc(url)}" title="Web page" referrerpolicy="no-referrer" style="width:100%;height:100%;min-height:300px;border:0;background:#fff"></iframe>
       <div class="br-external"><strong>Page not displaying?</strong>
        Some websites block embedding inside other apps. Open this page in a full browser tab instead.
        <div style="margin-top:10px"><button class="btn" id="br-page-external">Open ${url.replace(/</g,'&lt;').slice(0,48)} externally</button></div>
@@ -3596,7 +3881,7 @@ const apps={
      </div>
     </div>`,
    w=>{
-    let expr='';
+    let expr='',fresh=false;
     const exEl=w.querySelector('#c-expr'),valEl=w.querySelector('#c-val'),hEl=w.querySelector('#c-hlist');
 
     const renderHist=()=>{
@@ -3622,7 +3907,7 @@ const apps={
       saveState();renderHist();
       exEl.textContent=expr+' =';
       valEl.textContent=String(res);
-      expr=String(res);
+      expr=String(res);fresh=true;
      }catch(err){valEl.textContent=err.message;}
     };
 
@@ -3632,7 +3917,7 @@ const apps={
      if(btn.dataset.act==='ac'){expr='';updateScreen();}
      else if(btn.dataset.act==='del'){expr=expr.slice(0,-1);updateScreen();}
      else if(btn.dataset.act==='eq'){evaluateNow();}
-     else if(btn.dataset.k){expr+=btn.dataset.k;updateScreen();}
+     else if(btn.dataset.k){if(fresh&&!/^[+\-×÷−^%]/.test(btn.dataset.k))expr='';fresh=false;expr+=btn.dataset.k;updateScreen();}
     };
 
     hEl.onclick=e=>{
@@ -3648,6 +3933,7 @@ const apps={
     w.onkeydown=e=>{
      if(e.key>='0'&&e.key<='9' || '+-*/().%^'.includes(e.key)){
       e.preventDefault();
+      if(fresh&&!'+-*/%^'.includes(e.key))expr='';fresh=false;
       expr+=e.key==='*'?'×':e.key==='/'?'÷':e.key;
       updateScreen();
      }else if(e.key==='Enter'||e.key==='='){e.preventDefault();evaluateNow();}
@@ -3710,7 +3996,7 @@ const apps={
    const mark=()=>{$('.m-shuf').style.borderColor=cfg.shuf?'var(--g)':'';$('.m-rep').style.borderColor=cfg.rep?'var(--g)':'';};
    async function info(){
     let t=persistent?T('Songs are saved in this browser and stay after closing.','الأغاني محفوظة في المتصفح وبتفضل بعد القفل.'):T('Saving is unavailable here — songs will be lost on close.','الحفظ مش متاح هنا — الأغاني هتتمسح عند القفل.');
-    try{const e=await navigator.storage.estimate();if(e&&e.usage!=null)t+=' · '+(e.usage/1048576).toFixed(1)+' MB';}catch{}
+    try{const e=await navigator.storage.estimate();if(e&&e.usage!=null)t+=' · \u2066'+(e.usage/1048576).toFixed(1)+' MB\u2069';}catch{}
     $('.m-info').textContent=t;
    }
    function list(){
@@ -3949,7 +4235,7 @@ const apps={
 
  terminal(){
   win('Terminal',
-   `<div class="term" id="to">NUXS OS 4.0 · JARVIS EDITION SHELL — type <b>help</b></div>
+   `<div class="term" id="to" data-nolang>NUXS OS 4.0 · JARVIS EDITION SHELL — type <b>help</b></div>
     <div class="term">nuxs@planet:~$ <input id="ti" autocomplete="off" spellcheck="false"></div>`,
    w=>{
     const i=w.querySelector('#ti'),o=w.querySelector('#to');
@@ -4027,7 +4313,7 @@ const apps={
        <div class="j-setup-row"><button class="btn" id="js-go">${T('اتصل واختبر','Connect & test')}</button><button class="btn" id="js-free">${T('جرّب مجانًا (بدون مفتاح)','Try free (no key)')}</button></div>
        <small id="js-msg" aria-live="polite"></small>
       </div>
-      <div id="ch" class="jarvis-chat" aria-live="polite"></div>
+      <div id="ch" class="jarvis-chat" aria-live="polite" data-nolang></div>
       <div class="jarvis-input"><textarea id="ci" class="field" rows="1" placeholder="${T('اكتب سؤالك أو أمر... (Enter للإرسال، Shift+Enter سطر جديد)','Ask anything or type a command… (Enter to send, Shift+Enter for new line)')}" autocomplete="off"></textarea><button class="btn j-send" id="csend">${T('إرسال','Send')}</button><button class="btn" id="j-mic" title="Voice input">🎙</button></div>
       <div class="jarvis-chips"><button class="btn" data-jcmd="حالة النظام">System Status</button><button class="btn" data-jcmd="افتح المتصفح">Open Browser</button><button class="btn" data-jcmd="افتح الملفات">Files</button><button class="btn" data-jcmd="افتح المهام">Tasks</button><button class="btn" data-jcmd="/ask ">Ask Files</button><button class="btn" data-jcmd="/demo">Demo</button><button class="btn" data-jcmd="/help">Commands</button></div>
      </section>
@@ -4264,6 +4550,13 @@ const apps={
        <button class="btn" id="power-on">⏻ Power On / تشغيل</button>
       </div>
       <small class="subnote">Power actions control the NUXS web interface, not Windows or your computer's physical power.</small>
+    </section>
+    <section class="settings-group">
+      <h3>Appearance / المظهر</h3>
+      <label class="subnote" style="display:block;margin:4px 0">${T('شفافية الزجاج','Glass opacity')}</label>
+      <input type="range" id="nx-glass" min="20" max="95" value="58" style="width:100%">
+      <label class="subnote" style="display:block;margin:10px 0 4px">${T('تأثيرات الخلفية','Background effects')}</label>
+      <select id="nx-fx" class="field"><option value="full">${T('كاملة','Full')}</option><option value="low">${T('خفيفة','Light')}</option><option value="off">${T('إيقاف','Off')}</option></select>
     </section>
     <section class="settings-group">
       <h3>Quick Tools / أدوات سريعة</h3>
@@ -4684,7 +4977,7 @@ grant select, insert, update, delete on public.nuxs_workspace to authenticated;<
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   win('NUXS AI Agent Hub',`<p class="subnote">Agents run real local workflows. For generative reasoning, configure an AI endpoint in Settings.</p>
    <div class="files">${agents.map(a=>`<div class="fcard" style="min-width:210px"><b>${a[1]} ${a[2]}</b><p class="subnote">${a[3]}</p><button class="btn" data-agent="${a[0]}">Run Agent</button></div>`).join('')}</div>
-   <div class="settings-group"><h3>Agent Request</h3><input id="agent-request" class="field" placeholder="Describe what you want the agent to do"><div id="agent-result" class="subnote" aria-live="polite">Ready for a task.</div></div>
+   <div class="settings-group"><h3>Agent Request</h3><input id="agent-request" class="field" placeholder="Describe what you want the agent to do"><div id="agent-result" class="subnote" aria-live="polite" style="white-space:pre-wrap">Ready for a task.</div></div>
    <h3>Recent Runs</h3><div id="agent-history"></div>`,w=>{
     const result=w.querySelector('#agent-result');
     const history=w.querySelector('#agent-history');
@@ -4703,7 +4996,7 @@ grant select, insert, update, delete on public.nuxs_workspace to authenticated;<
      if(id==='tasks'){const task={id:'t_'+Date.now(),title:request,priority:'Normal',done:false,created:Date.now()};state.tasks.unshift(task);output='Created mission: '+request;}
      else if(id==='memory'){output=state.memory.length?state.memory.map(m=>'• '+m.text).join('\n'):'No saved memories yet. Use Knowledge Base to save one.';}
      else if(id==='files'){output=state.files.filter(f=>!f.trashed).map(f=>f.name+': '+f.content.slice(0,420)).join('\n\n')||'No imported files.';}
-     else if(id==='system'){output=`Online: ${navigator.onLine}\\nCPU estimate: ${metrics.cpu}%\\nRAM estimate: ${metrics.ram}%\\nFPS: ${fps}\\nPing: ${lastPingStatus}\\nAudit events: ${state.auditLog.length}`;}
+     else if(id==='system'){output=`Online: ${navigator.onLine}\nCPU estimate: ${metrics.cpu}%\nRAM estimate: ${metrics.ram}%\nFPS: ${fps}\nPing: ${lastPingStatus}\nAudit events: ${state.auditLog.length}`;}
      else{output=await generateRealAIResponse(request);}
      state.agentRuns.unshift({agent:agents.find(a=>a[0]===id)[2],request,output,time:new Date().toLocaleString()});state.agentRuns=state.agentRuns.slice(0,30);saveState();logAudit('Agent run: '+id);
      result.textContent=output;draw();
@@ -4735,7 +5028,7 @@ grant select, insert, update, delete on public.nuxs_workspace to authenticated;<
     w.querySelector('#kb-save').onclick=()=>add(false);w.querySelector('#mem-save').onclick=()=>add(true);search.oninput=draw;filter.onchange=draw;
     w.querySelector('#mem-export').onclick=()=>{const payload={version:2,exportedAt:new Date().toISOString(),memory:state.memory,knowledge:state.knowledge};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='nuxs-memory-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
     w.querySelector('#mem-import').onclick=async()=>{const file=w.querySelector('#mem-import-file').files?.[0];if(!file){nuxsToast('Choose a JSON backup first');return;}if(file.size>2*1024*1024){nuxsToast('Backup is too large (2 MB maximum)');return;}try{const data=JSON.parse(await file.text());if(!data||typeof data!=='object'||(!Array.isArray(data.memory)&&!Array.isArray(data.knowledge)))throw new Error('Invalid backup structure');const clean=arr=>arr.slice(0,5000).filter(x=>x&&typeof x==='object'&&typeof x.text==='string'&&x.text.trim()).map((x,i)=>({id:String(x.id||('import_'+Date.now()+'_'+i)),title:String(x.title||'Imported item').slice(0,100),text:x.text.slice(0,5000),tags:Array.isArray(x.tags)?x.tags.filter(t=>typeof t==='string').slice(0,10).map(t=>t.slice(0,40)):[],pinned:!!x.pinned,created:Number.isFinite(Number(x.created))?Number(x.created):Date.now()}));const incomingMemory=clean(Array.isArray(data.memory)?data.memory:[]),incomingKnowledge=clean(Array.isArray(data.knowledge)?data.knowledge:[]);const merge=(target,incoming)=>{const ids=new Set(target.map(x=>x.id));let added=0;incoming.forEach(x=>{if(!ids.has(x.id)){target.push(x);ids.add(x.id);added++;}});return added;};const added=merge(state.memory,incomingMemory)+merge(state.knowledge,incomingKnowledge);saveState();logAudit('Memory backup imported: '+added+' item(s)');draw();w.querySelector('#mem-import-file').value='';nuxsToast(`Imported ${added} new item(s); existing entries were kept`);}catch(err){console.warn('Memory import failed',err);nuxsToast('Could not import this JSON backup');}};
-    list.onclick=e=>{const pin=e.target.closest('[data-kb-pin]'),del=e.target.closest('[data-kb-del]');if(!pin&&!del)return;const arr=(pin||del).dataset.kbKind==='Memory'?state.memory:state.knowledge;const idx=arr.findIndex(x=>x.id===(pin||del).dataset.kbPin||(pin||del).dataset.kbDel);if(idx<0)return;if(pin)arr[idx].pinned=!arr[idx].pinned;else arr.splice(idx,1);saveState();draw();};
+    list.onclick=e=>{const pin=e.target.closest('[data-kb-pin]'),del=e.target.closest('[data-kb-del]');if(!pin&&!del)return;const arr=(pin||del).dataset.kbKind==='Memory'?state.memory:state.knowledge;const kid=(pin||del).dataset.kbPin||(pin||del).dataset.kbDel;const idx=arr.findIndex(x=>x.id===kid);if(idx<0)return;if(pin)arr[idx].pinned=!arr[idx].pinned;else arr.splice(idx,1);saveState();draw();};
     draw();
   });
  },
@@ -4782,20 +5075,20 @@ grant select, insert, update, delete on public.nuxs_workspace to authenticated;<
    <p class="subnote">Supported directly: TXT, MD, CSV, JSON. PDF/DOCX require a document parser or connected service.</p>
    <input id="intel-upload" type="file" class="field" accept=".txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json">
    <div class="power-actions"><button class="btn" id="intel-import">Import File</button><button class="btn" id="intel-summarize-all">Summarize Library</button></div>
-   </div><div id="intel-output" class="settings-group" aria-live="polite">Choose a supported file to begin.</div>
+   </div><div id="intel-output" class="settings-group" aria-live="polite" style="white-space:pre-wrap">Choose a supported file to begin.</div>
    <div id="intel-files"></div>`,w=>{
     const out=w.querySelector('#intel-output'),list=w.querySelector('#intel-files');
     const draw=()=>list.innerHTML=state.files.filter(f=>!f.trashed).map(f=>`<div class="row"><span>${esc(f.name)} · ${f.content.length} chars</span><button class="btn" data-intel-view="${f.id}">Analyze</button></div>`).join('');
     const summarize=text=>{
-     const clean=text.replace(/\\s+/g,' ').trim();const sentences=clean.match(/[^.!?؟]+[.!?؟]?/g)||[];
-     const words=(clean.toLowerCase().match(/[\\p{L}\\p{N}]+/gu)||[]);const freq={};
+     const clean=text.replace(/\s+/g,' ').trim();const sentences=clean.match(/[^.!?؟]+[.!?؟]?/g)||[];
+     const words=(clean.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]);const freq={};
      words.forEach(x=>{if(x.length>4)freq[x]=(freq[x]||0)+1;});
      const keywords=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
-     return `Length: ${text.length} characters · ${words.length} words\\nKey terms: ${keywords.join(', ')||'Not enough text'}\\nExtractive overview:\\n${sentences.slice(0,4).join('. ').slice(0,900)}`;
+     return `Length: ${text.length} characters · ${words.length} words\nKey terms: ${keywords.join(', ')||'Not enough text'}\nExtractive overview:\n${sentences.slice(0,4).join('. ').slice(0,900)}`;
     };
-    w.querySelector('#intel-import').onclick=async()=>{const f=w.querySelector('#intel-upload').files[0];if(!f)return out.textContent='Select a file first.';if(f.size>2*1024*1024)return out.textContent='File is over the 2 MB safety limit.';try{const content=await f.text();const item={id:'f_'+Date.now(),name:f.name,type:f.type||'text',content,trashed:false};state.files.unshift(item);saveState();logAudit('Imported file: '+f.name);out.textContent='Imported successfully.\\n'+summarize(content);draw();}catch(err){out.textContent='Could not read this file: '+err.message;}};
+    w.querySelector('#intel-import').onclick=async()=>{const f=w.querySelector('#intel-upload').files[0];if(!f)return out.textContent='Select a file first.';if(f.size>2*1024*1024)return out.textContent='File is over the 2 MB safety limit.';try{const content=await f.text();const item={id:'f_'+Date.now(),name:f.name,type:f.type||'text',content,trashed:false};state.files.unshift(item);saveState();logAudit('Imported file: '+f.name);out.textContent='Imported successfully.\n'+summarize(content);draw();}catch(err){out.textContent='Could not read this file: '+err.message;}};
     w.querySelector('#intel-summarize-all').onclick=()=>{const docs=state.files.filter(f=>!f.trashed);out.textContent=docs.length?docs.map(f=>f.name+'\n'+summarize(f.content)).join('\n\n---\n\n'):'No files in library.';};
-    list.onclick=e=>{const b=e.target.closest('[data-intel-view]');if(!b)return;const f=state.files.find(x=>x.id===b.dataset.intelView);if(f)out.textContent=f.name+'\\n'+summarize(f.content);};
+    list.onclick=e=>{const b=e.target.closest('[data-intel-view]');if(!b)return;const f=state.files.find(x=>x.id===b.dataset.intelView);if(f)out.textContent=f.name+'\n'+summarize(f.content);};
     draw();
   });
  },
@@ -4924,7 +5217,7 @@ const NUXS_TRANSLATIONS = {
  "Type":"النوع","HISTORY":"السجل","CPU":"المعالج","RAM":"الذاكرة","GPU":"معالج الرسوميات",
 
  "Control Center":"مركز التحكم","Notification Center":"مركز الإشعارات","Recent notifications":"أحدث الإشعارات","No notifications yet.":"لا توجد إشعارات بعد.","Clear all":"مسح الكل","Desktop Widgets":"ودجات سطح المكتب","Local Time":"الوقت المحلي","System Overview":"نظرة عامة على النظام","Upcoming":"القادم","Network: Online":"الشبكة: متصل","Network: Offline":"الشبكة: غير متصل","Calendar":"التقويم","Calendar & Reminders":"التقويم والتذكيرات","calendar":"التقويم","control":"مركز التحكم","YOUR SCHEDULE":"جدولك","New event / reminder":"حدث أو تذكير جديد","Event title":"عنوان الحدث","Optional note":"ملاحظة اختيارية","Add to calendar":"إضافة إلى التقويم","Upcoming & saved":"القادم والمحفوظ","No events yet. Add a reminder above.":"لا توجد أحداث بعد. أضف تذكيراً بالأعلى.","Quick settings and system actions":"إعدادات سريعة وإجراءات النظام","Connectivity":"الاتصال","Display":"الشاشة","Focus mode":"وضع التركيز","Voice":"الصوت","Voice responses":"الردود الصوتية","Voice input":"الإدخال الصوتي","Refresh browser-visible telemetry":"تحديث قياسات المتصفح","Refresh metrics":"تحديث القياسات","System metrics refreshed":"تم تحديث قياسات النظام",
- "System Status":"حالة النظام","Optimal":"مثالي","Active Agents":"الوكلاء النشطون","Mission Timeline":"الجدول الزمني للمهام",
+ "System Status":"حالة النظام","Optimal":"مثالي","Active Agents":"الوكلاء النشطون","System Insights":"مؤشرات النظام","Mission Timeline":"الجدول الزمني للمهام",
  "Quick Commands":"أوامر سريعة","Memory Insights":"رؤى الذاكرة","LLM Status":"حالة نماذج الذكاء الاصطناعي",
  "Live Intelligence Feed":"موجز المعلومات المباشر","View All Intelligence":"عرض كل المعلومات","View Full Schedule":"عرض الجدول الكامل",
  "Start New Task":"بدء مهمة جديدة","Open Calendar":"فتح التقويم","Start Voice Chat":"بدء محادثة صوتية","Run Workflow":"تشغيل سير العمل",
@@ -4942,7 +5235,7 @@ const NUXS_TRANSLATIONS = {
  "Choose a supported file to begin.":"اختر ملفًا مدعومًا للبدء.",
  "Supported directly: TXT, MD, CSV, JSON. PDF/DOCX require a document parser or connected service.":"المدعوم مباشرة: TXT وMD وCSV وJSON. ملفات PDF وDOCX تحتاج إلى محلل مستندات أو خدمة متصلة.",
  "Language / اللغة":"اللغة","Switch the interface between Arabic and English.":"بدّل واجهة البرنامج بين العربية والإنجليزية.",
- "Power Management / إدارة الطاقة":"إدارة الطاقة","Quick Tools / أدوات سريعة":"أدوات سريعة",
+ "Power Management / إدارة الطاقة":"إدارة الطاقة","Quick Tools / أدوات سريعة":"أدوات سريعة","Appearance / المظهر":"المظهر",
  "Suspend":"تعليق","Restart":"إعادة تشغيل","Shut Down":"إيقاف التشغيل","Power On / تشغيل":"تشغيل",
  "Refresh system metrics":"تحديث قياسات النظام","Clear temporary app cache":"مسح بيانات التطبيق المؤقتة",
  "Cloud Sync / المزامنة السحابية":"المزامنة السحابية","Save Cloud Settings":"حفظ إعدادات السحابة","Create Account":"إنشاء حساب",
@@ -5249,7 +5542,7 @@ function refreshDashboard(){
   const fe=document.getElementById('agent-feed');
   if(fe){const fh=(state.auditLog||[]).slice(0,3).map(x=>`<div><span>${esc(x.event)}</span><time>${esc(x.ts)}</time></div>`).join('');if(fh!==fe._h){fe._h=fh;fe.innerHTML=fh;}}
   const ab=document.getElementById('arc-best');
-  if(ab){const b=NUXS_ARCADE.best(),t=`🚀 ${b.shooter} · 🐍 ${b.snake} · 🔢 ${b.g2048} · 🧱 ${b.tetris}`;if(ab.textContent!==t)ab.textContent=t;}
+  if(ab){const b=NUXS_ARCADE.best(),h=[[T('رماية','Shooter'),b.shooter],[T('ثعبان','Snake'),b.snake],['2048',b.g2048],['Tetris',b.tetris]].map(([k,v])=>`<em><i>${k}</i>${v}</em>`).join('');if(ab._h!==h){ab._h=h;ab.innerHTML=h;}}
  }catch{}
 }
 refreshDashboard();setInterval(refreshDashboard,1500);
@@ -5267,15 +5560,15 @@ setInterval(refreshDesktopWidgets,2000);refreshDesktopWidgets();updateNoticeBadg
 /* Command palette (Ctrl/Cmd+K) and Esc to close top window */
 (()=>{
  const items=[['الألعاب','Arcade','games'],['مركز التحكم','Control Center','control'],['التقويم','Calendar','calendar'],['المساعد JARVIS','JARVIS AI','ai'],['المتصفح','Browser','browser'],['الملفات','Files','files'],['المهام','Tasks','tasks'],['الوكلاء','Agents','agents'],['المعرفة','Knowledge','knowledge'],['ذكاء الملفات','File Intelligence','fileintel'],['الأمان','Security','security'],['الشبكة','Network','network'],['الأداء','Performance','perf'],['الطرفية','Terminal','terminal'],['الحاسبة','Calculator','calc'],['الملاحظات','Notes','store'],['الإعدادات','Settings','settings'],['وضع العرض','Demo Mode','demo'],['اسأل ملفاتك','Ask your files','askfiles']];
- const ov=document.createElement('div');
+ const ov=document.createElement('div');ov.className='nx-cp';
  ov.style.cssText='position:fixed;inset:0;z-index:99999;display:none;align-items:flex-start;justify-content:center;padding-top:14vh;background:rgba(2,6,12,.6);backdrop-filter:blur(6px)';
- ov.innerHTML='<div class="panel" style="width:min(520px,92vw);padding:12px"><input class="field" id="cp-q" style="width:100%" aria-label="Command palette"><div id="cp-l" style="margin-top:8px;display:flex;flex-direction:column;gap:4px;max-height:50vh;overflow:auto"></div></div>';
+ ov.innerHTML='<div class="panel" style="width:min(520px,92vw);padding:12px"><input class="field" id="cp-q" style="width:100%" aria-label="Command palette"><div id="cp-l" style="margin-top:8px;display:flex;flex-direction:column;gap:4px;max-height:50vh;overflow:auto"></div><div class="nx-cp-foot" id="cp-f" data-nolang></div></div>';
  document.body.appendChild(ov);
  const q=ov.querySelector('#cp-q'),l=ov.querySelector('#cp-l');let sel=0,shown=[];
  const close=()=>{ov.style.display='none';};
  const run=it=>{close();if(it.app)apps[it.app]();else{apps.ai();setTimeout(()=>window.ask&&window.ask(it.cmd),200);}};
- const draw=()=>{const t=q.value.trim().toLowerCase();shown=items.filter(i=>(i[0]+' '+i[1]).toLowerCase().includes(t)).map(i=>({label:T(i[0],i[1]),app:i[2]}));if(t)shown.push({label:T('اسأل JARVIS: ','Ask JARVIS: ')+q.value.trim(),cmd:q.value.trim()});sel=Math.max(0,Math.min(sel,shown.length-1));l.innerHTML='';shown.forEach((x,i)=>{const b=document.createElement('button');b.className='btn';b.style.cssText='text-align:start;'+(i===sel?'border-color:var(--g)':'');b.textContent=x.label;b.onclick=()=>run(x);l.appendChild(b);});};
- const show=()=>{q.placeholder=T('اكتب اسم تطبيق أو أمر','Type an app or a command');ov.style.display='flex';q.value='';sel=0;draw();q.focus();};
+ const draw=()=>{const t=q.value.trim().toLowerCase();shown=items.filter(i=>(i[0]+' '+i[1]).toLowerCase().includes(t)).map(i=>({label:T(i[0],i[1]),app:i[2]}));if(t)shown.push({label:T('اسأل JARVIS: ','Ask JARVIS: ')+q.value.trim(),cmd:q.value.trim()});sel=Math.max(0,Math.min(sel,shown.length-1));l.innerHTML='';shown.forEach((x,i)=>{const b=document.createElement('button');b.className='btn'+(i===sel?' sel':'');b.style.cssText='text-align:start;';b.textContent=x.label;b.onclick=()=>run(x);l.appendChild(b);});};
+ const show=()=>{q.placeholder=T('اكتب اسم تطبيق أو أمر','Type an app or a command');ov.style.display='flex';q.value='';sel=0;draw();q.focus();const f=ov.querySelector('#cp-f');if(f)f.innerHTML=`<span><kbd>↑</kbd><kbd>↓</kbd>${T('تنقّل','Navigate')}</span><span><kbd>Enter</kbd>${T('فتح','Open')}</span><span><kbd>Esc</kbd>${T('إغلاق','Close')}</span>`;};
  q.oninput=()=>{sel=0;draw();};
  q.onkeydown=e=>{if(e.key==='ArrowDown'){sel=Math.min(sel+1,shown.length-1);draw();e.preventDefault();}else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);draw();e.preventDefault();}else if(e.key==='Enter'&&shown[sel])run(shown[sel]);};
  ov.onclick=e=>{if(e.target===ov)close();};
@@ -5285,7 +5578,7 @@ setInterval(refreshDesktopWidgets,2000);refreshDesktopWidgets();updateNoticeBadg
    if(ov.style.display==='flex'){close();return;}
    if(document.body.classList.contains('nuxs-focus'))return;
    const ws=[...document.querySelectorAll('.win')];
-   if(ws.length)ws.reduce((a,b)=>(+b.style.zIndex>+a.style.zIndex?b:a)).remove();
+   if(ws.length){const tw=ws.reduce((a,b)=>(+b.style.zIndex>+a.style.zIndex?b:a));const cb=tw.querySelector('.w-cls');cb?cb.click():tw.remove();}
   }
  });
 })();
@@ -5462,7 +5755,7 @@ async function nuxsMusicRestore(list){
  }}finally{db.close();}
  return n;
 }
-const NUXS_SECRET_KEY=/key|token|session|secret|password|google|supabase|^nuxs_sb|cx$/i;
+const NUXS_SECRET_KEY=/key|token|session|secret|password|google|supabase|^nuxs_sb|cx$|geo/i;
 function nuxsCollectExtras(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('nuxs_')&&k!==STORE_KEY&&!NUXS_SECRET_KEY.test(k))o[k]=localStorage.getItem(k);}return o;}
 function nuxsRestoreExtras(x){if(!x||typeof x!=='object')return;for(const [k,v] of Object.entries(x)){if(/^nuxs_/.test(k)&&typeof v==='string'&&k!==STORE_KEY&&!NUXS_SECRET_KEY.test(k)){try{localStorage.setItem(k,v);}catch{}}}}
 function nuxsT(e,a){try{return nuxsIsAr()?a:e;}catch{return e;}}
@@ -5483,7 +5776,7 @@ function applyTheme(k,quiet){
  const t=NUXS_THEMES[k]||NUXS_THEMES.violet,r=document.documentElement.style;
  r.setProperty('--g',t.g);{const n=parseInt(t.g.slice(1),16);NXG=(n>>16&255)+','+(n>>8&255)+','+(n&255);NXGH=t.g;r.setProperty('--g-rgb',NXG);}r.setProperty('--g2',t.g2);r.setProperty('--g-dim',nuxsHexA(t.g,.16));
  r.setProperty('--cyan',t.cyan);r.setProperty('--line',nuxsHexA(t.cyan,.3));r.setProperty('--line-g',nuxsHexA(t.g,.4));
- try{localStorage.setItem('nuxs_theme',k);}catch{}
+ document.documentElement.dataset.nxTheme=k;try{localStorage.setItem('nuxs_theme',k);}catch{}
  if(!quiet){const de=document.documentElement;de.classList.add('theme-fx');clearTimeout(applyTheme._t);applyTheme._t=setTimeout(()=>de.classList.remove('theme-fx'),450);}
  document.querySelectorAll('[data-theme-pick]').forEach(b=>b.classList.toggle('on',b.dataset.themePick===k));
  if(!quiet&&typeof nuxsToast==='function')nuxsToast(nuxsT('Theme: '+t.n,'الثيم: '+(NUXS_THEME_AR[k]||t.n)),true);
@@ -5523,6 +5816,105 @@ setInterval(()=>{
  var x=0,y=0,raf=0;
  addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(function(){raf=0;g.style.transform='translate3d('+x+'px,'+y+'px,0)';g.style.opacity='1';});},{passive:true});
  document.addEventListener('pointerleave',function(){g.style.opacity='0';});
+})();
+</script>
+<script>
+(function(){
+var C='<circle cx="12" cy="12" r="9"/>',G=C+'<path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',B='<path d="M13 2 5 14h6l-1 8 8-12h-6z"/>',
+S='<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>';
+var P={
+security:'<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+network:G,browser:G,perf:B,
+tasks:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>',
+agents:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13v1.5M15 13v1.5"/>',
+knowledge:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/>',
+automation:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+fileintel:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+games:'<rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/>',
+pomodoro:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',
+draw:'<path d="m4 20 4-1 11-11-3-3L5 16z"/><path d="m14 6 3 3"/>',
+code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+music:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+youtube:'<rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>',
+webgames:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/>',
+present:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 12l3-3 3 2 3-4"/>',
+settings:S,power:'<path d="M12 3v9M6.5 6.5a8 8 0 1 0 11 0"/>',
+files:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+media:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+store:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+tools:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+terminal:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2-3 2M12 15h5"/>',
+apps:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>',
+ai:'<path d="m12 3 2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',
+calendar:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/>'};
+function sv(k){return P[k]?'<svg class="nxi" viewBox="0 0 24 24" aria-hidden="true">'+P[k]+'</svg>':null}
+function put(el,k){var h=sv(k);if(h){el.innerHTML=h;el.classList.add('nx-svg')}}
+document.querySelectorAll('.nav[data-app] i,.qa button[data-app] i').forEach(function(i){put(i,i.parentElement.dataset.app)});
+var np=document.querySelector('#nav-power i');if(np)put(np,'power');
+document.querySelectorAll('.dock button[data-app]').forEach(function(b){put(b,b.dataset.app==='perf'?'perf':b.dataset.app)});
+})();
+</script>
+<script>
+(function(){var d=document.documentElement;
+function ap(g,f){d.style.setProperty('--nx-glass-a',(g/100).toFixed(2));d.dataset.nxFx=f}
+var g=58,f='full';try{g=+localStorage.getItem('nuxs_glass')||58;f=localStorage.getItem('nuxs_fx')||'full'}catch(e){}
+ap(g,f);
+function sync(){var a=document.getElementById('nx-glass'),b=document.getElementById('nx-fx');if(a&&!a._n){a._n=1;a.value=g}if(b&&!b._n){b._n=1;b.value=f}}
+new MutationObserver(sync).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('input',function(e){
+ if(e.target.id==='nx-glass'){g=+e.target.value;try{localStorage.setItem('nuxs_glass',g)}catch(x){}ap(g,f)}
+ if(e.target.id==='nx-fx'){f=e.target.value;try{localStorage.setItem('nuxs_fx',f)}catch(x){}ap(g,f)}});
+})();
+</script>
+<script>
+(function(){var c=document.getElementById('nx-spark');if(!c)return;var x=c.getContext('2d');
+function rgb(h){var n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255]}
+function line(a,max,k){if(!a||a.length<2)return;var W=c.width,H=c.height,n=a.length,col='rgb('+k+')';x.beginPath();
+ a.forEach(function(v,i){var X=i/(n-1)*W,Y=H-2-Math.min(1,v/max)*(H-6);i?x.lineTo(X,Y):x.moveTo(X,Y)});
+ x.strokeStyle=col;x.lineWidth=1.6*(window.devicePixelRatio||1);x.lineJoin='round';x.stroke();
+ x.lineTo(W,H);x.lineTo(0,H);var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba('+k+',.22)');g.addColorStop(1,'rgba('+k+',0)');x.fillStyle=g;x.fill()}
+function draw(){var r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return;
+ if(c.width!==Math.round(r.width*d)){c.width=Math.round(r.width*d);c.height=Math.round(46*d)}
+ x.clearRect(0,0,c.width,c.height);
+ try{var mx=function(a,m){return Math.max(m,Math.max.apply(null,a.length?a:[0])*1.2)};line(metricHistory.cpu,mx(metricHistory.cpu,10),rgb(NXGH));var cy=getComputedStyle(document.documentElement).getPropertyValue('--cyan').trim();var fa=metricHistory.fps,fmin=Math.min.apply(null,fa.length?fa:[0]);line(fa.map(function(v){return v-Math.max(0,fmin-15)}),mx(fa.map(function(v){return v-Math.max(0,fmin-15)}),30),rgb(cy[0]==='#'?cy:'#55dff2'))}catch(e){}}
+setInterval(draw,1000);setTimeout(draw,300)})();
+</script>
+<script>
+(function(){
+var sp=document.getElementById('nx-splash'),seen=false;try{seen=sessionStorage.getItem('nx_splash')}catch(e){}
+function hide(){if(sp){sp.classList.add('out');setTimeout(function(){sp&&sp.remove();sp=null},800)}}
+if(seen)hide();else{try{sessionStorage.setItem('nx_splash','1')}catch(e){}setTimeout(hide,1900);sp.addEventListener('click',hide)}
+var fs=document.getElementById('nx-fs');if(fs)fs.onclick=function(){var d=document;if(d.fullscreenElement)d.exitFullscreen();else if(d.documentElement.requestFullscreen)d.documentElement.requestFullscreen().catch(function(){})};
+function ago(t){var m=Math.round((Date.now()-t)/60000);return m<1?T('الآن','now'):m<60?m+(T(' د',' m')):Math.round(m/60)+(T(' س',' h'))}
+function esc(x){return String(x).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function rec(){var box=document.getElementById('nx-recent');if(!box)return;var a=((typeof state!=='undefined'&&state.notifications)||[]).slice(0,3);
+ box.innerHTML='<h4>'+T('آخر النشاطات','Recent activity')+'</h4>'+(a.length?a.map(function(n){return '<div class="r"><i></i><span>'+esc(n.title)+'</span><em>'+ago(n.time)+'</em></div>'}).join(''):'<div class="none">'+T('لا نشاط بعد — افتح تطبيقًا وابدأ.','No activity yet — open an app to start.')+'</div>')}
+setInterval(rec,3000);setTimeout(rec,800);
+if(typeof startDemo==='function'){var _sd=startDemo;startDemo=function(){_sd();var t=setInterval(function(){var b=document.getElementById('tour-n');if(!b){clearInterval(t);return}b.click()},6000)}}
+})();
+</script>
+<script>
+/* NUXS 10 — hero greeting + command bar */
+(()=>{
+ const center=document.getElementById('center'),tag=document.getElementById('gpu-banner');
+ if(!center||!tag)return;
+ const ar=()=>nuxsLanguage==='ar';
+ const msg=()=>{const h=new Date().getHours(),on=navigator.onLine;
+  const g=ar()?(h<12?'صباح الخير':h<18?'نهارك سعيد':'مساء الخير'):(h<12?'Good morning':h<18?'Good afternoon':'Good evening');
+  const st=on?(ar()?'كل الأنظمة شغالة.':'All systems are running.'):(ar()?'أنت غير متصل بالإنترنت.':'You are offline.');
+  return g+(ar()?'، ':'. ')+st;};
+ const paintTag=()=>{const t=msg();if(tag.textContent!==t)tag.textContent=t;tag.classList.toggle('off',!navigator.onLine);};
+ const btn=document.createElement('button');btn.id='nx-cmd';btn.type='button';btn.className='nx-cmd';btn.setAttribute('data-nolang','');
+ btn.onclick=()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true}));
+ center.appendChild(btn);
+ const mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
+ const paintCmd=()=>{btn.setAttribute('aria-label',ar()?'فتح شريط الأوامر':'Open command bar');
+  btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>'+(ar()?'اسأل NUXS أو افتح تطبيقًا…':'Ask NUXS or open an app…')+'</span><kbd>'+(mac?'⌘ K':'Ctrl K')+'</kbd>';};
+ const paint=()=>{paintTag();paintCmd();};
+ paint();setInterval(paintTag,30000);addEventListener('online',paintTag);addEventListener('offline',paintTag);
+ if(typeof setLanguage==='function'){const o=setLanguage;setLanguage=function(){const r=o.apply(this,arguments);paint();return r;};}
 })();
 </script>
 </body>
